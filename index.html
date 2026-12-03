@@ -1,0 +1,6042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>4 Skills Essential Test | Practice Platform</title>
+<style>
+:root{
+  --p-blue:#002E3B;
+  --p-blue-light:#004B5E;
+  --p-accent:#FFB81C;
+  --p-accent-dark:#D99800;
+  --ink:#1C242B;
+  --mut:#5A6B75;
+  --line:#D2DBDF;
+  --bg:#F2F5F7;
+  --panel:#FFFFFF;
+  --red:#D32F2F;
+  --ok:#2E7D32;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.topbar{background:var(--p-blue);color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 4px rgba(0,0,0,.15)}
+.topbar .brand{font-weight:800;letter-spacing:.03em;font-size:1.05rem;display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.topbar .brand:hover span.title-link{text-decoration:underline}
+.topbar .badge-sim{background:var(--p-accent);color:var(--p-blue);padding:2px 8px;border-radius:3px;font-size:.72rem;font-weight:900;letter-spacing:.05em}
+.topbar .tin{font-size:.82rem;font-family:'Courier New',monospace;color:#CFD8DC}
+.statusbar{background:#E5ECEF;border-bottom:1px solid var(--line);padding:7px 20px;display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--mut)}
+.bar{height:4px;background:#CFD8DC}
+.bar i{display:block;height:100%;background:var(--p-accent);transition:width .2s ease}
+main{max-width:760px;margin:0 auto;padding:16px 16px 40px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:24px 22px;box-shadow:0 1px 3px rgba(0,0,0,.04);margin-bottom:16px}
+.part-hd{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--p-blue);padding-bottom:10px;margin-bottom:16px}
+.part-hd b{color:var(--p-blue);font-size:1.15rem;font-weight:700}
+.part-hd span{font-size:.82rem;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.instr{background:#E8F1F4;border-left:4px solid var(--p-blue);padding:12px 14px;font-size:.9rem;color:#0F333E;margin-bottom:16px}
+.qtext{font-size:1.18rem;font-weight:600;margin:14px 0;color:var(--ink);line-height:1.4}
+.rec{display:flex;align-items:center;gap:10px;font-size:.88rem;color:var(--mut);margin:12px 0}
+.rec .dot{width:11px;height:11px;border-radius:50%;background:#BBB}
+.rec.live .dot{background:var(--red);box-shadow:0 0 0 0 rgba(211,47,47,.6);animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(211,47,47,.5)}70%{box-shadow:0 0 0 10px rgba(211,47,47,0)}100%{box-shadow:0 0 0 0 rgba(211,47,47,0)}}
+.timerbox{display:inline-block;border:1px solid var(--line);background:#FAFCFD;padding:8px 16px;font-family:'Courier New',monospace;font-size:1.35rem;font-weight:800;color:var(--p-blue);border-radius:4px;min-width:60px;text-align:center}
+input,textarea,select{width:100%;box-sizing:border-box;font:inherit;padding:10px 12px;border:1px solid #B0BEC5;border-radius:3px;background:#fff;color:var(--ink);margin:8px 0}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--p-blue);box-shadow:0 0 0 2px rgba(0,46,59,.15)}
+textarea{min-height:120px;font-family:inherit}
+.btnrow{display:flex;justify-content:flex-end;gap:10px;margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+button{font:inherit;font-weight:600;padding:9px 22px;border-radius:3px;border:1px solid #B0BEC5;background:#fff;color:var(--ink);cursor:pointer;transition:.15s ease}
+button:hover{background:#ECEFF1}
+button.pri{background:var(--p-blue);color:#fff;border-color:var(--p-blue)}
+button.pri:hover{background:var(--p-blue-light)}
+button.sec-sm{font-size:.8rem;padding:6px 14px;background:#F1F5F7;border-color:#CFD8DC;color:var(--p-blue)}
+button.sec-sm:hover{background:#E1E8EC}
+button.warn-sm{font-size:.8rem;padding:6px 12px;background:#FFF3E0;border-color:#FFE0B2;color:#E65100;font-weight:700}
+button.warn-sm:hover{background:#FFE0B2}
+.mut{color:var(--mut);font-size:.85rem}
+.center{text-align:center}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+td,th{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#E8EFF2;color:var(--p-blue);font-weight:700}
+.score-hd{background:var(--p-blue);color:#fff;padding:22px 20px;text-align:center;border-radius:4px 4px 0 0}
+.score-hd .num{font-size:3.2rem;font-weight:800;font-family:'Courier New',monospace;line-height:1;margin:4px 0}
+.score-hd .lbl{font-size:.85rem;letter-spacing:.08em;opacity:.9;text-transform:uppercase}
+.score-sub{color:var(--p-accent);font-weight:700;font-size:.95rem;margin-top:4px}
+.lsrw{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--line);border-top:none;background:#fff;margin-bottom:16px}
+.skill-card{padding:16px;border-top:1px solid var(--line);border-right:1px solid var(--line)}
+.skill-card:nth-child(2n){border-right:none}
+.sk-name{font-weight:700;color:var(--p-blue);font-size:.85rem;text-transform:uppercase;letter-spacing:.03em}
+.sk-num{font-size:1.8rem;font-weight:800;font-family:'Courier New',monospace;margin:4px 0}
+.sk-bar{height:6px;background:#E0E0E0;border-radius:3px;overflow:hidden}
+.sk-bar i{display:block;height:100%;background:var(--p-accent)}
+.badge{font-size:.74rem;border:1px solid var(--line);padding:2px 8px;border-radius:3px;color:var(--mut);background:#FAFCFD}
+details summary{cursor:pointer;font-weight:700;color:var(--p-blue)}
+.tag-mode{display:inline-block;padding:2px 7px;border-radius:3px;font-size:.72rem;font-weight:700;text-transform:uppercase;margin-left:8px}
+.tag-mock{background:#E0F2F1;color:#004D40}
+.tag-drill{background:#FFF3E0;color:#E65100}
+.drill-card{background:#FAFBFD;border:1px solid var(--line);border-radius:4px;padding:16px;margin:16px 0}
+.env-box{background:#FFF9E6;border-left:4px solid var(--p-accent);padding:12px 14px;border-radius:2px;margin:14px 0;font-size:.88rem;color:#7A5500}
+.env-box ul{margin:6px 0 0 18px;padding:0}
+.no-copy{
+  user-select:none;
+  -webkit-user-select:none;
+  -moz-user-select:none;
+  -ms-user-select:none;
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand" onclick="goHome()" title="Click to return to home">
+    <span class="title-link">4 SKILLS ESSENTIAL TEST</span>
+    <span class="badge-sim">PRACTICE SIMULATOR</span>
+    <span id="modeTag"></span>
+  </div>
+  <div class="tin" id="tinTop">SIMULATION ID: SIM-4SET</div>
+</div>
+
+<main>
+  <div id="app"></div>
+</main>
+
+<script>
+const T_CONFIG = {
+  A: ['Repeat', 'Speaking', 'You will hear a sentence once. Repeat it exactly as you heard it. Speak immediately after the tone.', 15, 16],
+  B: ['Sentence Builds', 'Speaking', 'You will hear three short phrases in random order. Say them as one correct sentence after the tone.', 15, 8],
+  C: ['Conversations', 'Listening', 'You will hear a short conversation and then a question. Answer with a word or short phrase after the tone.', 10, 12],
+  D: ['Sentence Completion', 'Reading', 'Type ONE word that best fits the gap. Spelling and capitalization count.', 25, 18],
+  E: ['Dictation', 'Listening + Writing', 'You will hear a sentence once. Type it exactly, with correct spelling, capitals and punctuation.', 25, 14],
+  F: ['Passage Reconstruction', 'Reading + Writing', 'Read the passage. It disappears after 30 seconds. Rewrite it in your own words.', 90, 2]
+};
+
+const BANK = {
+  "A": [
+    "The ceramic teapot cracked slightly when boiling water hit it.",
+    "Our neighborhood clinic extended evening hours on Wednesdays.",
+    "Please place your muddy umbrella inside the brass stand.",
+    "The science fair judges awarded first prize to seventh graders.",
+    "He tuned his acoustic guitar before stepping onto the porch.",
+    "All library DVDs must be returned inside the drop slot.",
+    "She packed extra wool mittens for the sledding trip.",
+    "The commuter ferry docked smoothly despite the choppy harbor.",
+    "We noticed fresh deer tracks beside the frozen creek.",
+    "Please label every spice jar with a waterproof marker.",
+    "The bakery ran out of almond croissants before nine.",
+    "He adjusted the tripod legs on the uneven gravel.",
+    "Our local theater is staging a classic comedy this weekend.",
+    "She poured cold buttermilk into a tall copper tumbler.",
+    "The electrician replaced the faulty dimmer switch in ten minutes.",
+    "You should rinse leafy greens thoroughly under cold water.",
+    "He hung a wooden wind chime beneath the front awning.",
+    "The postal carrier left a slip for the registered parcel.",
+    "We watched hot air balloons drift over the valley.",
+    "Please tighten the clamp before sawing the pine board.",
+    "She donated twelve boxes of children's books to the school.",
+    "The aquarium feeds the sea otters every afternoon at three.",
+    "He checked the barometer before sailing out past the buoy.",
+    "Our town planted cherry blossoms along the river promenade.",
+    "Please wipe any spilled syrup off the breakfast table.",
+    "The locksmith cut two spare keys in under five minutes.",
+    "She stitched a bright patch onto her denim backpack.",
+    "The astronomy lecture was moved to the planetarium dome.",
+    "He swept dry oak leaves off the brick patio.",
+    "You can reserve tennis courts through the park website.",
+    "She wrapped the fragile porcelain vase in bubble wrap.",
+    "The freight train blew its horn near the rural crossing.",
+    "We harvested sweet basil from the balcony planter box.",
+    "Please keep the pantry door latched to deter mice.",
+    "He borrowed a torque wrench from the auto shop.",
+    "The choir rehearsed traditional carols in the stone chapel.",
+    "She ordered roasted beet salad with goat cheese.",
+    "Our apartment building installed solar water heaters last spring.",
+    "Please turn down the kettle heat once it whistles.",
+    "He sketched the suspension bridge in charcoal on thick paper.",
+    "The veterinarian weighed the tabby cat on a digital scale.",
+    "We bought raw wildflower honey from a roadside apiary.",
+    "She slipped her library receipt inside the hardcover novel.",
+    "The tailor replaced the broken brass zipper on my coat.",
+    "Please shake the salad dressing bottle well before pouring.",
+    "He stacked split birch logs neatly beside the shed.",
+    "The museum curator unlocked the glass display cabinet.",
+    "You must wear non-marking sneakers inside the squash court.",
+    "She arranged dried lavender stems in a stoneware pitcher.",
+    "The lifeguard raised the red flag due to strong currents.",
+    "He oiled the squeaky hinges on the basement door.",
+    "We listened to jazz records while cooking Sunday dinner.",
+    "Please empty the lint trap before starting the dryer.",
+    "She measured two tablespoons of cocoa powder into the bowl.",
+    "The bus driver waited until every passenger was seated.",
+    "He tucked his woolen scarf inside his overcoat collar.",
+    "Our book club meets on the last Thursday of each month.",
+    "Please unplug the toaster when it is not in use.",
+    "She spotted akingfisher perched above the reed bed.",
+    "The carpenter checked whether the doorframe was completely level.",
+    "We packed binoculars for watching migratory birds at dawn.",
+    "He sanded the rough edges off the cedar birdhouse.",
+    "Please store leftover soup in airtight glass containers.",
+    "The florist trimmed the rose stems at an angle.",
+    "She booked a cozy bed and breakfast near the cliffs.",
+    "The crossing guard escorted students safely across the avenue.",
+    "He rinsed the sandy beach towels under the outdoor shower.",
+    "We heard distant church bells chiming at noon.",
+    "Please check the fuse box if the hallway light flickers.",
+    "She kneaded the pizza dough on a floured marble slab.",
+    "The kayak instructor demonstrated a proper paddle stroke.",
+    "He clipped his bicycle lamp onto the front handlebars.",
+    "Our garden club exchanged heirloom tomato seeds on Saturday.",
+    "Please lower the window blinds to block the afternoon glare.",
+    "She chose a navy linen tablecloth for the outdoor brunch.",
+    "The stationmaster announced a platform change for the express.",
+    "He cleaned his camera lens with a microfiber cloth.",
+    "We followed wooden trail markers through the birch woods.",
+    "Please sign the permission slip before the field trip.",
+    "She simmered fresh ginger and lemon peel in water.",
+    "The cobbler resoled my leather boots in two days.",
+    "He placed a felt pad underneath each dining chair leg.",
+    "Our city opened three new protected bicycle lanes downtown.",
+    "Please check the oil pressure gauge on the dashboard.",
+    "She braided her daughter's hair before the school assembly.",
+    "The potter glazed the clay bowls in deep cobalt blue.",
+    "He carried a thermos of hot broth on the winter hike.",
+    "We watched a meteor streak across the midnight sky.",
+    "Please return shopping carts to the covered corral.",
+    "She labeled each seedling tray with the planting date.",
+    "The ferry crew coiled the thick mooring ropes neatly.",
+    "He tuned the piano keys using a digital pitch meter.",
+    "Our street fair featured local weavers and woodcarvers.",
+    "Please close the screen door gently so it does not slam.",
+    "She steeped green jasmine tea in a glass teapot.",
+    "The park ranger warned campers to secure food coolers.",
+    "He hammered two brass hooks into the entryway wall.",
+    "We shared toasted flatbread with garlic hummus at lunch.",
+    "Please verify the serial number on your warranty card.",
+    "She hung fresh eucalyptus branches inside the bathroom.",
+    "The mechanic flushed the radiator fluid before summer.",
+    "He kept spare fuses inside the truck's glove box.",
+    "Our choir director handed out new sheet music folders.",
+    "Please stir the oatmeal continuously to avoid scorching.",
+    "She bought a woven straw basket at the craft market.",
+    "The ice cream parlor scoops homemade pistachio gelato.",
+    "He adjusted the bicycle saddle height with a hex key.",
+    "We watched sea gulls glide behind the trawler.",
+    "Please keep your boarding stub until exiting the terminal.",
+    "She ironed the cotton napkins before guests arrived.",
+    "The clockmaker wound the antique grandfather clock carefully.",
+    "He hung wet canvas sails to dry in the breeze.",
+    "Our neighbors built a stone firepit in their yard.",
+    "Please check whether the garden hose nozzle is shut.",
+    "She grated fresh nutmeg over the warm custard.",
+    "The harbor pilot guided the tanker through narrow waters.",
+    "He packed waterproof matches inside a tin canister.",
+    "We visited a historic windmill on the coastal ridge.",
+    "Please place used batteries in the hazardous waste bin.",
+    "She sketched wildflowers in watercolor beside the pond.",
+    "The baker scored the sourdough loaves before baking.",
+    "He replaced the frayed power cord on the table lamp.",
+    "[HARD] Although the coastal road reopened at dawn, rockfall crews remained stationed nearby.",
+    "[HARD] Neither the archivist nor the visiting historian recognized the faded watermark.",
+    "[HARD] Having calibrated every telescope mirror, the observatory team awaited clear skies.",
+    "[HARD] Unless the irrigation pump is repaired tonight, the greenhouse seedlings may wilt.",
+    "[HARD] Despite the sudden drop in barometric pressure, the regatta proceeded safely.",
+    "[HARD] Whoever borrowed the reference atlas should return it before inventory begins.",
+    "[HARD] Even though the bridge looked narrow, two delivery vans passed smoothly.",
+    "[HARD] Before the restoration crew stripped the varnish, they photographed every carving."
+  ],
+  "B": [
+    [
+      [
+        "the brass bell",
+        "polished",
+        "the museum attendant"
+      ],
+      [
+        "The museum attendant polished the brass bell"
+      ]
+    ],
+    [
+      [
+        "into the stone oven",
+        "slid",
+        "the baker the dough"
+      ],
+      [
+        "The baker slid the dough into the stone oven"
+      ]
+    ],
+    [
+      [
+        "along the cliff path",
+        "bloomed",
+        "wild purple heather"
+      ],
+      [
+        "Wild purple heather bloomed along the cliff path"
+      ]
+    ],
+    [
+      [
+        "the wooden shutters",
+        "latched",
+        "before the gale hit"
+      ],
+      [
+        "He latched the wooden shutters before the gale hit"
+      ]
+    ],
+    [
+      [
+        "a thermos of",
+        "packed",
+        "hot cider for the hike"
+      ],
+      [
+        "She packed a thermos of hot cider for the hike"
+      ]
+    ],
+    [
+      [
+        "the tangled kite string",
+        "unwound",
+        "patiently on the grass"
+      ],
+      [
+        "The boy unwound the tangled kite string patiently on the grass"
+      ]
+    ],
+    [
+      [
+        "on the cedar shelf",
+        "arranged",
+        "antique brass compasses"
+      ],
+      [
+        "They arranged antique brass compasses on the cedar shelf"
+      ]
+    ],
+    [
+      [
+        "the stray tortoise",
+        "carried",
+        "across the warm asphalt"
+      ],
+      [
+        "The hiker carried the stray tortoise across the warm asphalt"
+      ]
+    ],
+    [
+      [
+        "with crushed garlic",
+        "seasoned",
+        "the chef the roasted squash"
+      ],
+      [
+        "The chef seasoned the roasted squash with crushed garlic"
+      ]
+    ],
+    [
+      [
+        "the dusty attic window",
+        "opened",
+        "to let cool air in"
+      ],
+      [
+        "She opened the dusty attic window to let cool air in"
+      ]
+    ],
+    [
+      [
+        "a hand-carved flute",
+        "played",
+        "by the campfire"
+      ],
+      [
+        "He played a hand-carved flute by the campfire"
+      ]
+    ],
+    [
+      [
+        "the soaked wool socks",
+        "hung",
+        "near the woodstove"
+      ],
+      [
+        "They hung the soaked wool socks near the woodstove"
+      ]
+    ],
+    [
+      [
+        "through the narrow canal",
+        "glided",
+        "two painted barges"
+      ],
+      [
+        "Two painted barges glided through the narrow canal"
+      ]
+    ],
+    [
+      [
+        "the loose roof tile",
+        "secured",
+        "with copper nails"
+      ],
+      [
+        "The roofer secured the loose roof tile with copper nails"
+      ]
+    ],
+    [
+      [
+        "a jar of",
+        "labeled",
+        "pickled cucumbers yesterday"
+      ],
+      [
+        "She labeled a jar of pickled cucumbers yesterday"
+      ]
+    ],
+    [
+      [
+        "under the stone arch",
+        "sheltered",
+        "cyclists from the hail"
+      ],
+      [
+        "Cyclists sheltered under the stone arch from the hail"
+      ]
+    ],
+    [
+      [
+        "the heavy bronze statue",
+        "crated",
+        "for international shipping"
+      ],
+      [
+        "Movers crated the heavy bronze statue for international shipping"
+      ]
+    ],
+    [
+      [
+        "a crisp linen shirt",
+        "steamed",
+        "before the ceremony"
+      ],
+      [
+        "He steamed a crisp linen shirt before the ceremony"
+      ]
+    ],
+    [
+      [
+        "into the compost bin",
+        "tossed",
+        "coffee grounds and peels"
+      ],
+      [
+        "She tossed coffee grounds and peels into the compost bin"
+      ]
+    ],
+    [
+      [
+        "the mountain pass",
+        "cleared",
+        "by snowplows at sunrise"
+      ],
+      [
+        "Snowplows cleared the mountain pass at sunrise"
+      ]
+    ],
+    [
+      [
+        "with silver thread",
+        "embroidered",
+        "floral patterns on silk"
+      ],
+      [
+        "She embroidered floral patterns on silk with silver thread"
+      ]
+    ],
+    [
+      [
+        "the rusted bicycle chain",
+        "scrubbed",
+        "using a wire brush"
+      ],
+      [
+        "He scrubbed the rusted bicycle chain using a wire brush"
+      ]
+    ],
+    [
+      [
+        "around the lighthouse",
+        "circled",
+        "a flock of terns"
+      ],
+      [
+        "A flock of terns circled around the lighthouse"
+      ]
+    ],
+    [
+      [
+        "the cracked flowerpot",
+        "repotted",
+        "into a larger urn"
+      ],
+      [
+        "She repotted the cracked flowerpot into a larger urn"
+      ]
+    ],
+    [
+      [
+        "a wooden footbridge",
+        "crossed",
+        "above the rushing gorge"
+      ],
+      [
+        "Travelers crossed a wooden footbridge above the rushing gorge"
+      ]
+    ],
+    [
+      [
+        "the evening tide",
+        "washed",
+        "smooth pebbles ashore"
+      ],
+      [
+        "The evening tide washed smooth pebbles ashore"
+      ]
+    ],
+    [
+      [
+        "with beeswax polish",
+        "buffed",
+        "the antique oak desk"
+      ],
+      [
+        "He buffed the antique oak desk with beeswax polish"
+      ]
+    ],
+    [
+      [
+        "the folded paper boat",
+        "floated",
+        "down the rainwater gutter"
+      ],
+      [
+        "The child floated the folded paper boat down the rainwater gutter"
+      ]
+    ],
+    [
+      [
+        "in the greenhouse",
+        "sprouted",
+        "hundreds of basil seedlings"
+      ],
+      [
+        "Hundreds of basil seedlings sprouted in the greenhouse"
+      ]
+    ],
+    [
+      [
+        "the tangled fishing net",
+        "mended",
+        "on the wooden pier"
+      ],
+      [
+        "The sailors mended the tangled fishing net on the wooden pier"
+      ]
+    ],
+    [
+      [
+        "a copper kettle",
+        "whistled",
+        "on the gas burner"
+      ],
+      [
+        "A copper kettle whistled on the gas burner"
+      ]
+    ],
+    [
+      [
+        "the stray feather",
+        "tucked",
+        "inside her sketchbook"
+      ],
+      [
+        "She tucked the stray feather inside her sketchbook"
+      ]
+    ],
+    [
+      [
+        "across the cobbled square",
+        "echoed",
+        "the street musician's accordion"
+      ],
+      [
+        "The street musician's accordion echoed across the cobbled square"
+      ]
+    ],
+    [
+      [
+        "the fresh walnut bread",
+        "cooled",
+        "on a wire rack"
+      ],
+      [
+        "The fresh walnut bread cooled on a wire rack"
+      ]
+    ],
+    [
+      [
+        "a leather satchel",
+        "slung",
+        "over his left shoulder"
+      ],
+      [
+        "He slung a leather satchel over his left shoulder"
+      ]
+    ],
+    [
+      [
+        "into the shallow pond",
+        "dipped",
+        "their bare feet"
+      ],
+      [
+        "The children dipped their bare feet into the shallow pond"
+      ]
+    ],
+    [
+      [
+        "the vintage typewriter",
+        "dusted",
+        "with a soft brush"
+      ],
+      [
+        "She dusted the vintage typewriter with a soft brush"
+      ]
+    ],
+    [
+      [
+        "along the garden wall",
+        "climbed",
+        "fragrant climbing roses"
+      ],
+      [
+        "Fragrant climbing roses climbed along the garden wall"
+      ]
+    ],
+    [
+      [
+        "the spare battery pack",
+        "charged",
+        "overnight on the desk"
+      ],
+      [
+        "He charged the spare battery pack overnight on the desk"
+      ]
+    ],
+    [
+      [
+        "a woven reed mat",
+        "unrolled",
+        "on the sunlit veranda"
+      ],
+      [
+        "They unrolled a woven reed mat on the sunlit veranda"
+      ]
+    ],
+    [
+      [
+        "the melted candle wax",
+        "scraped",
+        "off the brass holder"
+      ],
+      [
+        "She scraped the melted candle wax off the brass holder"
+      ]
+    ],
+    [
+      [
+        "beneath the willow tree",
+        "moored",
+        "their painted rowboat"
+      ],
+      [
+        "They moored their painted rowboat beneath the willow tree"
+      ]
+    ],
+    [
+      [
+        "the ripe figs",
+        "arranged",
+        "on a ceramic platter"
+      ],
+      [
+        "He arranged the ripe figs on a ceramic platter"
+      ]
+    ],
+    [
+      [
+        "with a chalk line",
+        "marked",
+        "the carpenter the floorboards"
+      ],
+      [
+        "The carpenter marked the floorboards with a chalk line"
+      ]
+    ],
+    [
+      [
+        "the morning mist",
+        "lifted",
+        "above the terraced hills"
+      ],
+      [
+        "The morning mist lifted above the terraced hills"
+      ]
+    ],
+    [
+      [
+        "a small brass padlock",
+        "snapped",
+        "onto the garden gate"
+      ],
+      [
+        "He snapped a small brass padlock onto the garden gate"
+      ]
+    ],
+    [
+      [
+        "in the pottery studio",
+        "shaped",
+        "tall stoneware vases"
+      ],
+      [
+        "The artisan shaped tall stoneware vases in the pottery studio"
+      ]
+    ],
+    [
+      [
+        "the spilled birdseed",
+        "swept",
+        "off the wooden deck"
+      ],
+      [
+        "She swept the spilled birdseed off the wooden deck"
+      ]
+    ],
+    [
+      [
+        "toward the harbor",
+        "paddled",
+        "two kayakers at dusk"
+      ],
+      [
+        "Two kayakers paddled toward the harbor at dusk"
+      ]
+    ],
+    [
+      [
+        "the torn book spine",
+        "repaired",
+        "with archival cloth tape"
+      ],
+      [
+        "The librarian repaired the torn book spine with archival cloth tape"
+      ]
+    ],
+    [
+      [
+        "a bowl of",
+        "served",
+        "steaming miso broth"
+      ],
+      [
+        "The host served a bowl of steaming miso broth"
+      ]
+    ],
+    [
+      [
+        "over the gravel driveway",
+        "crunched",
+        "the delivery van's tires"
+      ],
+      [
+        "The delivery van's tires crunched over the gravel driveway"
+      ]
+    ],
+    [
+      [
+        "the brass telescope",
+        "aimed",
+        "at the rising moon"
+      ],
+      [
+        "She aimed the brass telescope at the rising moon"
+      ]
+    ],
+    [
+      [
+        "with a wooden mallet",
+        "tapped",
+        "the tent stakes firmly"
+      ],
+      [
+        "He tapped the tent stakes firmly with a wooden mallet"
+      ]
+    ],
+    [
+      [
+        "the dried herbs",
+        "bundled",
+        "with cotton kitchen twine"
+      ],
+      [
+        "She bundled the dried herbs with cotton kitchen twine"
+      ]
+    ],
+    [
+      [
+        "in the quiet orchard",
+        "ripened",
+        "golden Bartlett pears"
+      ],
+      [
+        "Golden Bartlett pears ripened in the quiet orchard"
+      ]
+    ],
+    [
+      [
+        "the muddy garden trowel",
+        "rinsed",
+        "under the outdoor spigot"
+      ],
+      [
+        "He rinsed the muddy garden trowel under the outdoor spigot"
+      ]
+    ],
+    [
+      [
+        "a bright red buoy",
+        "bobbed",
+        "near the harbor mouth"
+      ],
+      [
+        "A bright red buoy bobbed near the harbor mouth"
+      ]
+    ],
+    [
+      [
+        "the folded wool blanket",
+        "stored",
+        "inside the cedar bench"
+      ],
+      [
+        "She stored the folded wool blanket inside the cedar bench"
+      ]
+    ],
+    [
+      [
+        "along the sandy dune",
+        "scurried",
+        "tiny shore crabs"
+      ],
+      [
+        "Tiny shore crabs scurried along the sandy dune"
+      ]
+    ],
+    [
+      [
+        "the dull pocketknife",
+        "sharpened",
+        "on an oil stone"
+      ],
+      [
+        "He sharpened the dull pocketknife on an oil stone"
+      ]
+    ],
+    [
+      [
+        "a sprig of",
+        "placed",
+        "fresh mint in each glass"
+      ],
+      [
+        "She placed a sprig of fresh mint in each glass"
+      ]
+    ],
+    [
+      [
+        "through the stained glass",
+        "streamed",
+        "warm morning light"
+      ],
+      [
+        "Warm morning light streamed through the stained glass"
+      ]
+    ],
+    [
+      [
+        "the extra firewood",
+        "stacked",
+        "under the dry carport"
+      ],
+      [
+        "They stacked the extra firewood under the dry carport"
+      ]
+    ],
+    [
+      [
+        "with a bamboo whisk",
+        "frothed",
+        "powdered green matcha"
+      ],
+      [
+        "He frothed powdered green matcha with a bamboo whisk"
+      ]
+    ],
+    [
+      [
+        "the lost silver compass",
+        "turned up",
+        "inside a coat pocket"
+      ],
+      [
+        "The lost silver compass turned up inside a coat pocket"
+      ]
+    ],
+    [
+      [
+        "above the pine canopy",
+        "soared",
+        "a pair of hawks"
+      ],
+      [
+        "A pair of hawks soared above the pine canopy"
+      ]
+    ],
+    [
+      [
+        "the sticky honey jar",
+        "wiped",
+        "with a warm cloth"
+      ],
+      [
+        "She wiped the sticky honey jar with a warm cloth"
+      ]
+    ],
+    [
+      [
+        "on the stone terrace",
+        "set",
+        "lanterns for the evening"
+      ],
+      [
+        "They set lanterns on the stone terrace for the evening"
+      ]
+    ],
+    [
+      [
+        "the steep cobblestone lane",
+        "descended",
+        "slowly on foot"
+      ],
+      [
+        "The tourists descended the steep cobblestone lane slowly on foot"
+      ]
+    ],
+    [
+      [
+        "a handful of",
+        "scattered",
+        "sunflower seeds for sparrows"
+      ],
+      [
+        "He scattered a handful of sunflower seeds for sparrows"
+      ]
+    ],
+    [
+      [
+        "the wet watercolor",
+        "blotted",
+        "gently with tissue paper"
+      ],
+      [
+        "She blotted the wet watercolor gently with tissue paper"
+      ]
+    ],
+    [
+      [
+        "inside the wooden crate",
+        "packed",
+        "glass bottles with straw"
+      ],
+      [
+        "Workers packed glass bottles with straw inside the wooden crate"
+      ]
+    ],
+    [
+      [
+        "the distant foghorn",
+        "sounded",
+        "through the thick mist"
+      ],
+      [
+        "The distant foghorn sounded through the thick mist"
+      ]
+    ],
+    [
+      [
+        "with a damp sponge",
+        "erased",
+        "the chalkboard notes"
+      ],
+      [
+        "The student erased the chalkboard notes with a damp sponge"
+      ]
+    ],
+    [
+      [
+        "the crooked picture frame",
+        "straightened",
+        "above the fireplace"
+      ],
+      [
+        "He straightened the crooked picture frame above the fireplace"
+      ]
+    ],
+    [
+      [
+        "in the shaded courtyard",
+        "splashed",
+        "a stone water fountain"
+      ],
+      [
+        "A stone water fountain splashed in the shaded courtyard"
+      ]
+    ],
+    [
+      [
+        "the freshly mowed grass",
+        "smelled",
+        "sweet after the shower"
+      ],
+      [
+        "The freshly mowed grass smelled sweet after the shower"
+      ]
+    ],
+    [
+      [
+        "a woven wool rug",
+        "spread",
+        "across the hardwood floor"
+      ],
+      [
+        "They spread a woven wool rug across the hardwood floor"
+      ]
+    ],
+    [
+      [
+        "the snapped shoelace",
+        "replaced",
+        "before the morning run"
+      ],
+      [
+        "She replaced the snapped shoelace before the morning run"
+      ]
+    ],
+    [
+      [
+        "into the glass carafe",
+        "decanted",
+        "chilled hibiscus tea"
+      ],
+      [
+        "He decanted chilled hibiscus tea into the glass carafe"
+      ]
+    ],
+    [
+      [
+        "along the timber fence",
+        "perched",
+        "three bluebirds at dawn"
+      ],
+      [
+        "Three bluebirds perched along the timber fence at dawn"
+      ]
+    ],
+    [
+      [
+        "the heavy iron skillet",
+        "seasoned",
+        "in a hot oven"
+      ],
+      [
+        "She seasoned the heavy iron skillet in a hot oven"
+      ]
+    ],
+    [
+      [
+        "with a brass key",
+        "unlocked",
+        "the antique rolltop desk"
+      ],
+      [
+        "He unlocked the antique rolltop desk with a brass key"
+      ]
+    ],
+    [
+      [
+        "the paper lanterns",
+        "swayed",
+        "gently in the breeze"
+      ],
+      [
+        "The paper lanterns swayed gently in the breeze"
+      ]
+    ],
+    [
+      [
+        "a small cedar box",
+        "carved",
+        "for his sister's jewelry"
+      ],
+      [
+        "He carved a small cedar box for his sister's jewelry"
+      ]
+    ],
+    [
+      [
+        "across the tidal flat",
+        "waded",
+        "a tall white heron"
+      ],
+      [
+        "A tall white heron waded across the tidal flat"
+      ]
+    ],
+    [
+      [
+        "the tangled garden hose",
+        "coiled",
+        "neatly beside the tap"
+      ],
+      [
+        "She coiled the tangled garden hose neatly beside the tap"
+      ]
+    ],
+    [
+      [
+        "in the corner bakery",
+        "glazed",
+        "warm cinnamon buns"
+      ],
+      [
+        "The pastry chef glazed warm cinnamon buns in the corner bakery"
+      ]
+    ],
+    [
+      [
+        "the dusty vinyl record",
+        "cleaned",
+        "before playing side two"
+      ],
+      [
+        "He cleaned the dusty vinyl record before playing side two"
+      ]
+    ],
+    [
+      [
+        "a tin watering can",
+        "filled",
+        "from the rain barrel"
+      ],
+      [
+        "She filled a tin watering can from the rain barrel"
+      ]
+    ],
+    [
+      [
+        "over the wooden railing",
+        "draped",
+        "two damp quilts"
+      ],
+      [
+        "They draped two damp quilts over the wooden railing"
+      ]
+    ],
+    [
+      [
+        "the loose drawer knob",
+        "tightened",
+        "with a brass nut"
+      ],
+      [
+        "He tightened the loose drawer knob with a brass nut"
+      ]
+    ],
+    [
+      [
+        "with warm sesame oil",
+        "drizzled",
+        "the steamed dumplings"
+      ],
+      [
+        "She drizzled the steamed dumplings with warm sesame oil"
+      ]
+    ],
+    [
+      [
+        "the autumn chestnuts",
+        "roasted",
+        "over glowing embers"
+      ],
+      [
+        "They roasted the autumn chestnuts over glowing embers"
+      ]
+    ],
+    [
+      [
+        "in the harbor mist",
+        "rang",
+        "the buoy bell steadily"
+      ],
+      [
+        "The buoy bell rang steadily in the harbor mist"
+      ]
+    ],
+    [
+      [
+        "the crumpled road map",
+        "smoothed",
+        "across the car hood"
+      ],
+      [
+        "He smoothed the crumpled road map across the car hood"
+      ]
+    ],
+    [
+      [
+        "a fresh coat of",
+        "brushed",
+        "limewash onto the wall"
+      ],
+      [
+        "She brushed a fresh coat of limewash onto the wall"
+      ]
+    ],
+    [
+      [
+        "beneath the stone bridge",
+        "swam",
+        "speckled river trout"
+      ],
+      [
+        "Speckled river trout swam beneath the stone bridge"
+      ]
+    ],
+    [
+      [
+        "the crisp autumn air",
+        "filled",
+        "the courtyard with chill"
+      ],
+      [
+        "The crisp autumn air filled the courtyard with chill"
+      ]
+    ],
+    [
+      [
+        "the woven picnic basket",
+        "fastened",
+        "with leather straps"
+      ],
+      [
+        "She fastened the woven picnic basket with leather straps"
+      ]
+    ],
+    [
+      [
+        "around the tall mast",
+        "wrapped",
+        "the canvas mainsail"
+      ],
+      [
+        "The crew wrapped the canvas mainsail around the tall mast"
+      ]
+    ],
+    [
+      [
+        "[HARD] before the tide turned",
+        "hauled",
+        "the rowers their skiff ashore"
+      ],
+      [
+        "The rowers hauled their skiff ashore before the tide turned"
+      ]
+    ],
+    [
+      [
+        "[HARD] although the trail looked steep",
+        "reached",
+        "every hiker the summit safely"
+      ],
+      [
+        "Although the trail looked steep every hiker reached the summit safely"
+      ]
+    ],
+    [
+      [
+        "[HARD] whenever the wind shifted",
+        "adjusted",
+        "the helmsman the rudder angle"
+      ],
+      [
+        "Whenever the wind shifted the helmsman adjusted the rudder angle"
+      ]
+    ],
+    [
+      [
+        "[HARD] without proper ventilation",
+        "lingered",
+        "paint fumes inside the workshop"
+      ],
+      [
+        "Without proper ventilation paint fumes lingered inside the workshop"
+      ]
+    ],
+    [
+      [
+        "[HARD] once the kiln cooled down",
+        "unloaded",
+        "the potter the glazed bowls"
+      ],
+      [
+        "Once the kiln cooled down the potter unloaded the glazed bowls"
+      ]
+    ],
+    [
+      [
+        "[HARD] despite the thick harbor fog",
+        "located",
+        "the pilot boat the channel"
+      ],
+      [
+        "Despite the thick harbor fog the pilot boat located the channel"
+      ]
+    ],
+    [
+      [
+        "[HARD] while the kettle simmered",
+        "chopped",
+        "she fresh ginger on the board"
+      ],
+      [
+        "While the kettle simmered she chopped fresh ginger on the board"
+      ]
+    ],
+    [
+      [
+        "[HARD] until the glue cured fully",
+        "clamped",
+        "the woodworker the oak joints"
+      ],
+      [
+        "Until the glue cured fully the woodworker clamped the oak joints"
+      ]
+    ]
+  ],
+  "C": [
+    [
+      [
+        "Does the coastal shuttle stop near the lighthouse?",
+        "No, it drops passengers at the harbor pier instead.",
+        "How far is the walk from there?",
+        "About ten minutes along the boardwalk."
+      ],
+      "Where does the coastal shuttle stop?",
+      [
+        "harbor pier",
+        "the harbor pier",
+        "pier"
+      ]
+    ],
+    [
+      [
+        "Did you buy chamomile or peppermint tea bags?",
+        "They only had chamomile left on the shelf.",
+        "That's fine, it's soothing before bed.",
+        "Yes, I'll put the kettle on."
+      ],
+      "Which tea did the speaker buy?",
+      [
+        "chamomile",
+        "chamomile tea"
+      ]
+    ],
+    [
+      [
+        "When does the pottery studio open on Saturdays?",
+        "We open our doors at ten in the morning.",
+        "Great, I'll bring my clay bowls then.",
+        "See you at ten."
+      ],
+      "What time does the pottery studio open on Saturday?",
+      [
+        "ten",
+        "ten o'clock",
+        "10 am",
+        "10"
+      ]
+    ],
+    [
+      [
+        "Why is the botanical conservatory closed today?",
+        "Gardeners are pruning the tall palm trees inside.",
+        "Will it reopen tomorrow morning?",
+        "Yes, at nine sharp."
+      ],
+      "Why is the conservatory closed?",
+      [
+        "pruning",
+        "pruning palm trees",
+        "gardeners"
+      ]
+    ],
+    [
+      [
+        "Who is leading the birdwatching walk this Sunday?",
+        "Dr. Patel from the university ecology club.",
+        "Should we bring our own binoculars?",
+        "Yes, please bring a pair."
+      ],
+      "Who is leading the birdwatching walk?",
+      [
+        "dr. patel",
+        "patel"
+      ]
+    ],
+    [
+      [
+        "Did you take the ferry across the bay?",
+        "No, high winds canceled it, so I drove over the bridge.",
+        "How was traffic on the bridge?",
+        "Surprisingly light."
+      ],
+      "How did the speaker cross the bay?",
+      [
+        "drove",
+        "by car",
+        "over the bridge",
+        "bridge"
+      ]
+    ],
+    [
+      [
+        "How much is a monthly pass for the community pool?",
+        "It's thirty-five dollars for residents.",
+        "Does that include weekend lap hours?",
+        "Yes, every day."
+      ],
+      "How much is a monthly pool pass?",
+      [
+        "thirty-five dollars",
+        "$35",
+        "35"
+      ]
+    ],
+    [
+      [
+        "Where did you store the extra kayak paddles?",
+        "They are hanging on the rack inside the boathouse.",
+        "Thanks, we need two for the morning trip.",
+        "Help yourself."
+      ],
+      "Where are the kayak paddles kept?",
+      [
+        "boathouse",
+        "in the boathouse",
+        "rack"
+      ]
+    ],
+    [
+      [
+        "Is the farmers' market open on rainy mornings?",
+        "Yes, vendors set up under the covered pavilion.",
+        "That's convenient!",
+        "We never miss a Saturday."
+      ],
+      "Where do vendors set up when it rains?",
+      [
+        "pavilion",
+        "covered pavilion"
+      ]
+    ],
+    [
+      [
+        "Would you like sourdough or rye toast with your soup?",
+        "Rye toast sounds great, thank you.",
+        "Coming right up.",
+        "Thanks!"
+      ],
+      "What kind of toast did the customer choose?",
+      [
+        "rye",
+        "rye toast"
+      ]
+    ],
+    [
+      [
+        "Why was the outdoor movie screening postponed?",
+        "The projector bulb burned out just before dusk.",
+        "Will they show it next Friday?",
+        "Yes, same time."
+      ],
+      "Why was the movie screening postponed?",
+      [
+        "projector bulb",
+        "bulb burned out",
+        "projector"
+      ]
+    ],
+    [
+      [
+        "Who painted the mural on the library wall?",
+        "Art students from the local high school.",
+        "The colors look wonderful!",
+        "They spent three weekends on it."
+      ],
+      "Who painted the library mural?",
+      [
+        "art students",
+        "high school students",
+        "students"
+      ]
+    ],
+    [
+      [
+        "Which dock does the whale-watching boat leave from?",
+        "Pier three, beside the seafood market.",
+        "Should we arrive early?",
+        "Yes, twenty minutes ahead."
+      ],
+      "Which pier does the boat depart from?",
+      [
+        "pier three",
+        "three",
+        "3"
+      ]
+    ],
+    [
+      [
+        "Did you repair the torn window screen yourself?",
+        "No, the hardware shop rescreened the frame for me.",
+        "Did it take long?",
+        "Ready the next afternoon."
+      ],
+      "Who repaired the window screen?",
+      [
+        "hardware shop",
+        "the hardware shop"
+      ]
+    ],
+    [
+      [
+        "What kind of trees should we plant near the patio?",
+        "Dwarf olive trees stay compact and neat.",
+        "Let's buy two for the large pots.",
+        "Great choice."
+      ],
+      "Which trees did they decide to plant?",
+      [
+        "olive trees",
+        "dwarf olive trees"
+      ]
+    ],
+    [
+      [
+        "Can I borrow your bike pump for my front tire?",
+        "Sure, it's leaning against the garage workbench.",
+        "Thanks, I'll return it in five minutes.",
+        "No rush."
+      ],
+      "Where is the bike pump?",
+      [
+        "garage",
+        "workbench",
+        "garage workbench"
+      ]
+    ],
+    [
+      [
+        "How many entries arrived for the short story contest?",
+        "Forty-two manuscripts came in before midnight.",
+        "That's more than last year!",
+        "Yes, by a dozen."
+      ],
+      "How many manuscripts were submitted?",
+      [
+        "forty-two",
+        "42"
+      ]
+    ],
+    [
+      [
+        "Are we eating dinner on the terrace or in the dining room?",
+        "Let's sit in the dining room because mosquitoes are out.",
+        "Good thinking.",
+        "I'll light a candle inside."
+      ],
+      "Where will they eat dinner?",
+      [
+        "dining room",
+        "in the dining room"
+      ]
+    ],
+    [
+      [
+        "Did the ceramic tiles arrive by freight truck or courier?",
+        "A local freight truck delivered two pallets this morning.",
+        "Are any cracked?",
+        "Not a single one."
+      ],
+      "How were the tiles delivered?",
+      [
+        "freight truck",
+        "truck"
+      ]
+    ],
+    [
+      [
+        "What did the vet prescribe for the dog's ear infection?",
+        "Ear drops to be applied once every evening.",
+        "For how many days?",
+        "Seven days total."
+      ],
+      "How often should the ear drops be applied?",
+      [
+        "once every evening",
+        "once a day",
+        "every evening"
+      ]
+    ],
+    [
+      [
+        "Which instrument does your daughter play in the band?",
+        "She plays the clarinet in the wind section.",
+        "Does she enjoy it?",
+        "She loves marching practice."
+      ],
+      "What instrument does the daughter play?",
+      [
+        "clarinet",
+        "the clarinet"
+      ]
+    ],
+    [
+      [
+        "Where should guests leave their wet raincoats?",
+        "Hang them on the wooden pegs inside the porch.",
+        "Thank you.",
+        "Warm tea is in the parlor."
+      ],
+      "Where should raincoats be hung?",
+      [
+        "porch",
+        "wooden pegs",
+        "inside the porch"
+      ]
+    ],
+    [
+      [
+        "Did you buy salted or unsalted butter for the pastry?",
+        "Unsalted butter, as the recipe specifies.",
+        "Perfect, let's chill it first.",
+        "Already in the fridge."
+      ],
+      "Which butter was purchased?",
+      [
+        "unsalted",
+        "unsalted butter"
+      ]
+    ],
+    [
+      [
+        "When is the deadline to return rented graduation gowns?",
+        "All gowns must be dropped off by Tuesday noon.",
+        "Where do we drop them?",
+        "At the campus bookstore."
+      ],
+      "When must graduation gowns be returned?",
+      [
+        "tuesday noon",
+        "tuesday",
+        "noon"
+      ]
+    ],
+    [
+      [
+        "Why is the north trail closed to hikers today?",
+        "Park crews are clearing a fallen pine across the path.",
+        "Is the south loop open?",
+        "Yes, completely clear."
+      ],
+      "Why is the north trail closed?",
+      [
+        "fallen pine",
+        "fallen tree",
+        "clearing a tree"
+      ]
+    ],
+    [
+      [
+        "Did you book a studio cabin or a two-bedroom cottage?",
+        "We got the two-bedroom cottage near the orchard.",
+        "That gives everyone plenty of space.",
+        "Definitely."
+      ],
+      "Which lodging did they book?",
+      [
+        "cottage",
+        "two-bedroom cottage"
+      ]
+    ],
+    [
+      [
+        "How did the raccoon open the porch cooler?",
+        "It pushed off the unlatched plastic lid.",
+        "Did it take anything?",
+        "Only a bunch of grapes."
+      ],
+      "How did the raccoon open the cooler?",
+      [
+        "pushed off the lid",
+        "unlatched lid",
+        "unlatched"
+      ]
+    ],
+    [
+      [
+        "Which jam flavor did the guests finish first?",
+        "The homemade apricot jam disappeared in minutes.",
+        "I'll open a second jar.",
+        "Thank you."
+      ],
+      "Which jam ran out first?",
+      [
+        "apricot",
+        "apricot jam"
+      ]
+    ],
+    [
+      [
+        "Is the museum's rooftop garden accessible by elevator?",
+        "Yes, press the button marked R for rooftop.",
+        "Thank you.",
+        "Enjoy the view."
+      ],
+      "Can visitors reach the rooftop garden by elevator?",
+      [
+        "yes"
+      ]
+    ],
+    [
+      [
+        "Where did you find that brass desk lamp?",
+        "At an estate sale two streets over.",
+        "Does it work well?",
+        "Just needed a new bulb."
+      ],
+      "Where was the desk lamp bought?",
+      [
+        "estate sale",
+        "at an estate sale"
+      ]
+    ],
+    [
+      [
+        "What caused the delay on the suburban rail line?",
+        "A signal box near Oakwood lost power briefly.",
+        "Are trains moving again?",
+        "Yes, running smoothly now."
+      ],
+      "What delayed the rail line?",
+      [
+        "signal box",
+        "power loss",
+        "signal"
+      ]
+    ],
+    [
+      [
+        "Did you mail the tax forms by regular post or certified mail?",
+        "Certified mail, so we have a tracking receipt.",
+        "Smart move.",
+        "Better safe than sorry."
+      ],
+      "How were the tax forms mailed?",
+      [
+        "certified mail"
+      ]
+    ],
+    [
+      [
+        "How long does the scenic tram ride up the hill take?",
+        "Roughly eighteen minutes to the summit station.",
+        "Is there a cafe at the top?",
+        "Yes, with panoramic windows."
+      ],
+      "How long is the tram ride?",
+      [
+        "eighteen minutes",
+        "18 minutes"
+      ]
+    ],
+    [
+      [
+        "Who is bringing extra folding tables for the yard sale?",
+        "Uncle Ray is dropping off three tables at seven.",
+        "Wonderful, we have lots of glassware.",
+        "That'll help."
+      ],
+      "Who is bringing folding tables?",
+      [
+        "uncle ray",
+        "ray"
+      ]
+    ],
+    [
+      [
+        "Did you stain the oak bookshelves light honey or walnut?",
+        "Dark walnut to match the dining table.",
+        "It must look very rich.",
+        "Yes, we're pleased with it."
+      ],
+      "What stain color was used on the bookshelves?",
+      [
+        "walnut",
+        "dark walnut"
+      ]
+    ],
+    [
+      [
+        "Why didn't you hear the doorbell ring?",
+        "I had headphones on while vacuuming upstairs.",
+        "Sorry to keep you waiting.",
+        "No worries at all."
+      ],
+      "Why didn't the speaker hear the doorbell?",
+      [
+        "headphones",
+        "vacuuming"
+      ]
+    ],
+    [
+      [
+        "Which lane is reserved for buses on Main Street?",
+        "The far right lane between first and ninth avenue.",
+        "Are turns allowed there?",
+        "Only at intersections."
+      ],
+      "Which lane is for buses?",
+      [
+        "far right",
+        "right lane"
+      ]
+    ],
+    [
+      [
+        "Did you adopt a gray tabby or a black kitten?",
+        "We chose a playful gray tabby with white paws.",
+        "Have you named him?",
+        "Oliver."
+      ],
+      "What kind of kitten was adopted?",
+      [
+        "gray tabby",
+        "tabby"
+      ]
+    ],
+    [
+      [
+        "When will the town pool finish installing new heaters?",
+        "Technicians expect to finish by Thursday afternoon.",
+        "Will swimming resume Friday?",
+        "Yes, at six a.m."
+      ],
+      "When will the pool heaters be finished?",
+      [
+        "thursday",
+        "thursday afternoon"
+      ]
+    ],
+    [
+      [
+        "Where should I return borrowed snowshoes?",
+        "Place them on the wooden bench by the ranger kiosk.",
+        "Do I wipe them down first?",
+        "There's a brush right beside it."
+      ],
+      "Where should snowshoes be returned?",
+      [
+        "ranger kiosk",
+        "wooden bench",
+        "bench"
+      ]
+    ],
+    [
+      [
+        "Did you spot any wildlife along the canyon rim?",
+        "We saw two bighorn sheep grazing on the ledge.",
+        "Did you get a photo?",
+        "Yes, with my zoom lens."
+      ],
+      "What animals did they see on the canyon ledge?",
+      [
+        "bighorn sheep",
+        "sheep"
+      ]
+    ],
+    [
+      [
+        "How many cups of oats does this granola batch use?",
+        "Four cups of rolled oats plus one cup of pecans.",
+        "Do you use honey or maple syrup?",
+        "Maple syrup."
+      ],
+      "How many cups of oats are needed?",
+      [
+        "four",
+        "4"
+      ]
+    ],
+    [
+      [
+        "Is the tennis court free for public play right now?",
+        "No, a youth clinic has it booked until four-thirty.",
+        "Okay, we'll come back at five.",
+        "Sounds good."
+      ],
+      "Why can't they use the tennis court now?",
+      [
+        "youth clinic",
+        "clinic"
+      ]
+    ],
+    [
+      [
+        "Which suitcase is yours on the carousel?",
+        "The hard-shell silver one with a yellow luggage tag.",
+        "There it comes now!",
+        "Thanks for grabbing it."
+      ],
+      "What color is the speaker's suitcase?",
+      [
+        "silver"
+      ]
+    ],
+    [
+      [
+        "Did you waterproof your hiking boots before the trip?",
+        "Yes, I rubbed beeswax balm into the leather seams.",
+        "Smart idea.",
+        "My feet stayed totally dry."
+      ],
+      "What was used to waterproof the boots?",
+      [
+        "beeswax",
+        "beeswax balm"
+      ]
+    ],
+    [
+      [
+        "What material did you use to insulate the attic?",
+        "Thick rolls of recycled denim batting.",
+        "Is it itchy to handle?",
+        "Not at all, very clean."
+      ],
+      "What insulation material was used?",
+      [
+        "denim",
+        "recycled denim"
+      ]
+    ],
+    [
+      [
+        "Can I pay the harbor toll booth with cash?",
+        "No, it's electronic transponder or license plate billing only.",
+        "Oh, good to know.",
+        "They mail an invoice if needed."
+      ],
+      "Does the toll booth accept cash?",
+      [
+        "no"
+      ]
+    ],
+    [
+      [
+        "Who won the annual chili cook-off downtown?",
+        "A local firefighter named Carlos won the blue ribbon.",
+        "Was his recipe spicy?",
+        "Smoky and mildly spicy."
+      ],
+      "Who won the chili cook-off?",
+      [
+        "carlos"
+      ]
+    ],
+    [
+      [
+        "Where did you store the camping lanterns?",
+        "In the bottom cabinet inside the mudroom.",
+        "Are the batteries charged?",
+        "Yes, tested them yesterday."
+      ],
+      "Where are the camping lanterns kept?",
+      [
+        "mudroom",
+        "bottom cabinet"
+      ]
+    ],
+    [
+      [
+        "Did you order sparkling water or still mineral water?",
+        "Still water with a wedge of lime.",
+        "Refreshing choice.",
+        "Thank you."
+      ],
+      "What kind of water was ordered?",
+      [
+        "still",
+        "still water",
+        "still mineral water"
+      ]
+    ],
+    [
+      [
+        "Why is the cat staring at the ceiling corner?",
+        "A tiny moth is fluttering near the lampshade.",
+        "Oh, I see it now.",
+        "She'll watch it for hours."
+      ],
+      "What is the cat watching?",
+      [
+        "moth",
+        "a moth"
+      ]
+    ],
+    [
+      [
+        "How far is the trailhead waterfall from the parking lot?",
+        "Just over two miles along a gentle grade.",
+        "Should we pack snacks?",
+        "Definitely bring water and fruit."
+      ],
+      "How far is the waterfall?",
+      [
+        "two miles",
+        "2 miles"
+      ]
+    ],
+    [
+      [
+        "Which pie disappeared fastest at the potluck?",
+        "Grandma's blackberry peach pie went in ten minutes.",
+        "I didn't even get a slice!",
+        "She saved one in the kitchen."
+      ],
+      "Which pie was most popular?",
+      [
+        "blackberry peach",
+        "blackberry peach pie"
+      ]
+    ],
+    [
+      [
+        "Did you leave your reading glasses in the study?",
+        "No, I tucked them inside my handbag pocket.",
+        "Good, I was worried you lost them.",
+        "Right here with me."
+      ],
+      "Where are the reading glasses?",
+      [
+        "handbag",
+        "handbag pocket"
+      ]
+    ],
+    [
+      [
+        "What time does the bakery pull fresh bagels from the oven?",
+        "First batch comes out at six-fifteen every morning.",
+        "Nothing beats warm bagels.",
+        "See you early tomorrow!"
+      ],
+      "When are fresh bagels ready?",
+      [
+        "six-fifteen",
+        "6:15"
+      ]
+    ],
+    [
+      [
+        "Are these plums ripe enough to slice for tart?",
+        "Yes, they give slightly when pressed gently.",
+        "Wonderful, I'll buy a dozen.",
+        "Here's a paper bag."
+      ],
+      "Are the plums ripe enough?",
+      [
+        "yes"
+      ]
+    ],
+    [
+      [
+        "Who helped you prune the tall apple trees?",
+        "My brother-in-law brought his pole saw over.",
+        "Did it take all day?",
+        "Finished before lunch."
+      ],
+      "Who helped prune the apple trees?",
+      [
+        "brother-in-law"
+      ]
+    ],
+    [
+      [
+        "Where is the nearest public recycling drop-off?",
+        "Behind the fire station on Elm Street.",
+        "Do they take cardboard?",
+        "Yes, flattened boxes."
+      ],
+      "Where is the recycling drop-off?",
+      [
+        "fire station",
+        "elm street",
+        "behind the fire station"
+      ]
+    ],
+    [
+      [
+        "Did you rent a paddleboard or a canoe at the lake?",
+        "We rented a wooden canoe for the afternoon.",
+        "Did you paddle to the island?",
+        "Yes, and had lunch there."
+      ],
+      "What boat did they rent?",
+      [
+        "canoe",
+        "wooden canoe"
+      ]
+    ],
+    [
+      [
+        "Why are your boots covered in red clay?",
+        "I walked the riverbank path after the rain.",
+        "Better leave them on the mat.",
+        "Already taking them off."
+      ],
+      "Where did the speaker get clay on the boots?",
+      [
+        "riverbank",
+        "riverbank path"
+      ]
+    ],
+    [
+      [
+        "How many rows of seats are in the small theater?",
+        "Twelve rows total, seating ten people each.",
+        "Every seat has a clear view.",
+        "Yes, very intimate."
+      ],
+      "How many rows are in the theater?",
+      [
+        "twelve",
+        "12"
+      ]
+    ],
+    [
+      [
+        "Did you pick the window booth or the counter stools?",
+        "Counter stools so we can watch the chef cook.",
+        "Fun choice!",
+        "Yes, great view of the grill."
+      ],
+      "Where did they sit?",
+      [
+        "counter stools",
+        "counter"
+      ]
+    ],
+    [
+      [
+        "What fell out of your jacket pocket on the bus?",
+        "My leather transit card holder.",
+        "Did the driver find it?",
+        "Yes, waiting at lost and found."
+      ],
+      "What item fell out on the bus?",
+      [
+        "card holder",
+        "transit card holder"
+      ]
+    ],
+    [
+      [
+        "Is the historic lighthouse open on Wednesdays?",
+        "No, volunteers staff it Thursday through Sunday only.",
+        "Let's visit on Thursday morning.",
+        "Works for me."
+      ],
+      "When is the lighthouse open?",
+      [
+        "thursday through sunday",
+        "thursday"
+      ]
+    ],
+    [
+      [
+        "Which color glaze should we choose for the mug?",
+        "Speckled seafoam green looks lovely.",
+        "Agreed, let's dip it in green.",
+        "Can't wait to see it fired."
+      ],
+      "What glaze color did they choose?",
+      [
+        "seafoam green",
+        "green"
+      ]
+    ],
+    [
+      [
+        "Did your nephew win his first spelling bee?",
+        "Yes, he spelled every word cleanly!",
+        "How exciting!",
+        "The whole family cheered."
+      ],
+      "Did the nephew win the spelling bee?",
+      [
+        "yes"
+      ]
+    ],
+    [
+      [
+        "Where did you learn how to weave willow baskets?",
+        "At a weekend folk craft retreat in Vermont.",
+        "Did you bring one home?",
+        "Two bread baskets."
+      ],
+      "Where did the speaker learn basket weaving?",
+      [
+        "vermont",
+        "craft retreat",
+        "retreat"
+      ]
+    ],
+    [
+      [
+        "How deep was the fresh snow on the porch steps?",
+        "Nearly six inches fell before dawn.",
+        "Time to grab the shovel.",
+        "I already cleared the walkway."
+      ],
+      "How much snow fell on the steps?",
+      [
+        "six inches",
+        "6 inches"
+      ]
+    ],
+    [
+      [
+        "Did you bring your own tennis racket today?",
+        "No, I borrowed a demo racket from the pro shop.",
+        "How does it feel?",
+        "Very light and balanced."
+      ],
+      "Where did the speaker get a racket?",
+      [
+        "pro shop",
+        "borrowed"
+      ]
+    ],
+    [
+      [
+        "Who is feeding your goldfish while you're away?",
+        "My downstairs neighbor stops by each morning.",
+        "That's thoughtful.",
+        "Yes, she's very reliable."
+      ],
+      "Who is feeding the goldfish?",
+      [
+        "neighbor",
+        "downstairs neighbor"
+      ]
+    ],
+    [
+      [
+        "What spice gives this cider such a warm aroma?",
+        "Whole cloves and a cinnamon stick simmered slowly.",
+        "Smells like autumn.",
+        "Have a mug!"
+      ],
+      "What spices are in the cider?",
+      [
+        "cloves and cinnamon",
+        "cloves",
+        "cinnamon"
+      ]
+    ],
+    [
+      [
+        "When does the evening astronomy walk start?",
+        "Guides gather at the meadow gate at eight-fifteen.",
+        "Should we bring red flashlights?",
+        "Yes, to protect night vision."
+      ],
+      "What time does the astronomy walk start?",
+      [
+        "eight-fifteen",
+        "8:15"
+      ]
+    ],
+    [
+      [
+        "Why is the fountain turned off in the town square?",
+        "Crews are scrubbing algae off the stone basin.",
+        "When will it run again?",
+        "By tomorrow afternoon."
+      ],
+      "Why is the fountain turned off?",
+      [
+        "scrubbing algae",
+        "cleaning",
+        "algae"
+      ]
+    ],
+    [
+      [
+        "Did you order whole-bean coffee or ground espresso?",
+        "Whole-bean, so we can grind it fresh each morning.",
+        "Good call.",
+        "Smells amazing already."
+      ],
+      "What form of coffee was ordered?",
+      [
+        "whole-bean",
+        "whole bean"
+      ]
+    ],
+    [
+      [
+        "How many miles is the paved river bike path?",
+        "It stretches fourteen miles from the dam to the bay.",
+        "Are there water fountains?",
+        "Every three miles."
+      ],
+      "How long is the river bike path?",
+      [
+        "fourteen miles",
+        "14 miles"
+      ]
+    ],
+    [
+      [
+        "Where did you put the spare AA batteries?",
+        "Inside the blue tin on the top pantry shelf.",
+        "Got them, thanks!",
+        "Sure thing."
+      ],
+      "Where are the spare batteries?",
+      [
+        "blue tin",
+        "pantry shelf",
+        "top pantry shelf"
+      ]
+    ],
+    [
+      [
+        "Did the bakery save us a loaf of seeded rye?",
+        "Yes, they set one aside behind the counter.",
+        "What a relief!",
+        "Let's pick it up before five."
+      ],
+      "Did the bakery save a loaf of bread?",
+      [
+        "yes"
+      ]
+    ],
+    [
+      [
+        "What kind of wood burns longest in the fireplace?",
+        "Seasoned white oak burns slow and steady.",
+        "Do we have oak stacked outside?",
+        "Half a cord under the tarp."
+      ],
+      "Which wood burns longest?",
+      [
+        "oak",
+        "white oak"
+      ]
+    ],
+    [
+      [
+        "Who repaired the cracked glass in the greenhouse?",
+        "A local glazier fitted a new pane yesterday.",
+        "No more cold drafts.",
+        "Exactly."
+      ],
+      "Who fixed the greenhouse glass?",
+      [
+        "glazier",
+        "local glazier"
+      ]
+    ],
+    [
+      [
+        "When does the autumn craft fair wrap up?",
+        "Booths close promptly at five o'clock.",
+        "Let's browse the pottery tent first.",
+        "Good idea."
+      ],
+      "What time does the craft fair close?",
+      [
+        "five o'clock",
+        "five",
+        "5 pm",
+        "5"
+      ]
+    ],
+    [
+      [
+        "Did you pack mustard or mayonnaise for the sandwiches?",
+        "Spicy brown mustard in a small jar.",
+        "Perfect with turkey.",
+        "Yes!"
+      ],
+      "Which condiment was packed?",
+      [
+        "mustard",
+        "brown mustard"
+      ]
+    ],
+    [
+      [
+        "Why are the geese gathering near the north shore?",
+        "Someone tossed cracked corn onto the bank.",
+        "No wonder they're noisy.",
+        "Look how fast they swim."
+      ],
+      "Why are geese near the north shore?",
+      [
+        "corn",
+        "cracked corn"
+      ]
+    ],
+    [
+      [
+        "How many volunteers are needed for tree planting?",
+        "We still need nine more people with shovels.",
+        "I can bring two friends.",
+        "That would be huge!"
+      ],
+      "How many more volunteers are needed?",
+      [
+        "nine",
+        "9"
+      ]
+    ],
+    [
+      [
+        "Did you choose cedar shingles or metal roofing?",
+        "Standing-seam metal roofing for durability.",
+        "Smart in snowy winters.",
+        "Lasts decades."
+      ],
+      "What roofing material was chosen?",
+      [
+        "metal",
+        "metal roofing"
+      ]
+    ],
+    [
+      [
+        "Where can visitors rent audio binoculars at the marsh?",
+        "At the nature center front desk for five dollars.",
+        "Do they require a deposit?",
+        "Just a photo ID."
+      ],
+      "Where can visitors rent binoculars?",
+      [
+        "nature center",
+        "front desk"
+      ]
+    ],
+    [
+      [
+        "What did you plant in the terracotta window box?",
+        "Trailing rosemary and red geraniums.",
+        "Bees will love that.",
+        "Already buzzing around."
+      ],
+      "What flowers are in the window box?",
+      [
+        "geraniums",
+        "red geraniums"
+      ]
+    ],
+    [
+      [
+        "Is the covered bridge strong enough for delivery trucks?",
+        "No, weight limit is three tons, cars only.",
+        "Good thing our van is light.",
+        "Plenty of margin."
+      ],
+      "What is the bridge weight limit?",
+      [
+        "three tons",
+        "3 tons"
+      ]
+    ],
+    [
+      [
+        "Who taught your son how to tie sailing knots?",
+        "His camp counselor at Lake Pine.",
+        "Can he tie a bowline?",
+        "In three seconds flat."
+      ],
+      "Who taught the son sailing knots?",
+      [
+        "camp counselor",
+        "counselor"
+      ]
+    ],
+    [
+      [
+        "Did you pick up the dry cleaning before noon?",
+        "No, the shop didn't open until one today.",
+        "I can swing by after work.",
+        "Thanks, ticket is on the fridge."
+      ],
+      "When did the dry cleaner open?",
+      [
+        "one",
+        "1 pm",
+        "one o'clock"
+      ]
+    ],
+    [
+      [
+        "What color yarn are you knitting that sweater with?",
+        "Heathered oatmeal wool.",
+        "It looks so soft.",
+        "Warmest yarn I've ever used."
+      ],
+      "What color yarn is being used?",
+      [
+        "oatmeal",
+        "heathered oatmeal"
+      ]
+    ],
+    [
+      [
+        "Where did you hang the spare house key?",
+        "Inside the locked magnetic box behind the porch pillar.",
+        "Clever hiding spot.",
+        "Never fails."
+      ],
+      "Where is the spare house key?",
+      [
+        "behind the porch pillar",
+        "magnetic box",
+        "porch pillar"
+      ]
+    ],
+    [
+      [
+        "Did you book seats in the balcony or the orchestra?",
+        "Front row of the balcony for the best acoustics.",
+        "Can't wait for the symphony.",
+        "Me neither."
+      ],
+      "Where are their concert seats?",
+      [
+        "balcony",
+        "front row of the balcony"
+      ]
+    ],
+    [
+      [
+        "Why is the creek water slightly cloudy today?",
+        "Upstream construction stirred up silt after last night's rain.",
+        "Will it clear by weekend?",
+        "Usually settles in two days."
+      ],
+      "What made the creek cloudy?",
+      [
+        "silt",
+        "construction",
+        "rain"
+      ]
+    ],
+    [
+      [
+        "How many jars of plum jam did you can?",
+        "Fourteen half-pint jars total.",
+        "Great gifts for the holidays.",
+        "That's the plan."
+      ],
+      "How many jars of jam were canned?",
+      [
+        "fourteen",
+        "14"
+      ]
+    ],
+    [
+      [
+        "Did you take the coastal highway or the valley route?",
+        "Valley route to avoid the fog.",
+        "Much clearer drive?",
+        "Sunny the whole way."
+      ],
+      "Which route did they take?",
+      [
+        "valley route",
+        "valley"
+      ]
+    ],
+    [
+      [
+        "What is the admission fee for the historic mill tour?",
+        "Eight dollars per adult, seniors pay six.",
+        "Does it include the waterwheel demo?",
+        "Yes, every hour."
+      ],
+      "How much is adult admission?",
+      [
+        "eight dollars",
+        "$8",
+        "8"
+      ]
+    ],
+    [
+      [
+        "Who left this basket of fresh zucchini on our porch?",
+        "Our neighbor across the lane had an extra harvest.",
+        "Let's bake zucchini bread!",
+        "Great idea."
+      ],
+      "Who left the zucchini?",
+      [
+        "neighbor",
+        "our neighbor"
+      ]
+    ],
+    [
+      [
+        "[HARD] Can the rowing club launch shells before sunrise?",
+        "Coaches unlocked the boathouse, yet river patrol forbids launches until fog lifts.",
+        "When do they expect visibility to improve?",
+        "Forecasters say clear water by seven-thirty."
+      ],
+      "When can the rowing club launch?",
+      [
+        "seven-thirty",
+        "7:30"
+      ]
+    ],
+    [
+      [
+        "[HARD] Did the mason finish rebuilding the garden wall?",
+        "He laid every stone, though the mortar needs forty-eight hours before capstones go on.",
+        "So the top stones wait until Thursday?",
+        "Yes, he'll return Thursday morning to seal them."
+      ],
+      "Why aren't the capstones on yet?",
+      [
+        "mortar needs to dry",
+        "mortar",
+        "forty-eight hours"
+      ]
+    ],
+    [
+      [
+        "[HARD] Should we move the outdoor art market inside the gym?",
+        "Rain stopped an hour ago, but puddles cover the lawn and vendors fear mud.",
+        "Are tables already set up indoors?",
+        "Volunteers moved twenty tables into the gym at eight."
+      ],
+      "Where will the art market take place?",
+      [
+        "gym",
+        "inside the gym"
+      ]
+    ],
+    [
+      [
+        "[HARD] Did Leo catch the early bus to the county courthouse?",
+        "He missed it by two minutes when his bicycle chain slipped near the park.",
+        "How did he make his nine o'clock hearing?",
+        "A neighbor heading downtown gave him a lift."
+      ],
+      "How did Leo reach the courthouse?",
+      [
+        "neighbor gave a lift",
+        "by car",
+        "lift"
+      ]
+    ],
+    [
+      [
+        "[HARD] Will the bakery offer gluten-free loaves this weekend?",
+        "Our dedicated mixer arrived, yet the certification inspector hasn't signed off.",
+        "When is the inspection scheduled?",
+        "Friday afternoon, so loaves launch next Tuesday."
+      ],
+      "When will gluten-free loaves be sold?",
+      [
+        "next tuesday",
+        "tuesday"
+      ]
+    ],
+    [
+      [
+        "[HARD] Did the marine lab tag all six sea turtles?",
+        "Four were tagged at dawn, while two swam past the net before low tide.",
+        "Will biologists try again tonight?",
+        "No, high surf forces them to wait until Monday."
+      ],
+      "How many turtles were tagged at dawn?",
+      [
+        "four",
+        "4"
+      ]
+    ],
+    [
+      [
+        "[HARD] Are the new trail signs installed along Birch Ridge?",
+        "Posts are set in concrete, but the painted aluminum plaques are still drying.",
+        "When will hikers see them up?",
+        "Rangers plan to bolt them on Wednesday morning."
+      ],
+      "What is still missing on Birch Ridge?",
+      [
+        "plaques",
+        "signs",
+        "painted plaques"
+      ]
+    ],
+    [
+      [
+        "[HARD] Did Clara bring the brass candlesticks for the banquet?",
+        "She packed them in her trunk, then forgot to unload before leaving for the airport.",
+        "How can we get them tonight?",
+        "Her husband is dropping off the spare keys at six."
+      ],
+      "Where are the brass candlesticks?",
+      [
+        "in her trunk",
+        "trunk",
+        "car"
+      ]
+    ]
+  ],
+  "D": [
+    [
+      "The lighthouse beam swept steadily across the dark ___.",
+      [
+        "ocean",
+        "sea",
+        "water",
+        "bay"
+      ]
+    ],
+    [
+      "She kneaded the bread dough until it felt smooth and ___.",
+      [
+        "elastic",
+        "soft"
+      ]
+    ],
+    [
+      "Please fasten the brass ___ before opening the heavy wooden shutter.",
+      [
+        "latch",
+        "hook",
+        "bolt"
+      ]
+    ],
+    [
+      "He tucked a small pocket ___ into his pack in case the trail forked.",
+      [
+        "compass",
+        "map"
+      ]
+    ],
+    [
+      "The potter placed the wet clay bowl onto the spinning ___.",
+      [
+        "wheel"
+      ]
+    ],
+    [
+      "Fresh morning ___ sparkled like tiny pearls on the spiderweb.",
+      [
+        "dew"
+      ]
+    ],
+    [
+      "She filtered the muddy river water before bringing it to a ___.",
+      [
+        "boil"
+      ]
+    ],
+    [
+      "The carpenter tapped a wooden ___ into the mortise joint.",
+      [
+        "peg",
+        "dowel"
+      ]
+    ],
+    [
+      "Please lower the canvas ___ to shade the storefront from noon sun.",
+      [
+        "awning"
+      ]
+    ],
+    [
+      "He wound the antique pocket ___ before placing it on the nightstand.",
+      [
+        "watch"
+      ]
+    ],
+    [
+      "The beekeeper wore a mesh ___ to protect her face near the hives.",
+      [
+        "veil",
+        "hat",
+        "hood"
+      ]
+    ],
+    [
+      "Ripe blackberries stained the children's fingers deep ___.",
+      [
+        "purple",
+        "blue"
+      ]
+    ],
+    [
+      "She lined the baking tin with parchment ___ so the cake wouldn't stick.",
+      [
+        "paper"
+      ]
+    ],
+    [
+      "The ferry dropped its heavy iron ___ near the shallow cove.",
+      [
+        "anchor"
+      ]
+    ],
+    [
+      "He oiled the leather ___ so his hiking boots stayed supple.",
+      [
+        "seams",
+        "boots",
+        "straps"
+      ]
+    ],
+    [
+      "Thick autumn ___ settled over the valley before sunrise.",
+      [
+        "fog",
+        "mist"
+      ]
+    ],
+    [
+      "Please rinse the soapy ___ thoroughly before drying the glassware.",
+      [
+        "foam",
+        "suds",
+        "dishes"
+      ]
+    ],
+    [
+      "The violinist rosined her wooden ___ before the concert began.",
+      [
+        "bow"
+      ]
+    ],
+    [
+      "She stored dried chamomile blossoms inside an airtight glass ___.",
+      [
+        "jar"
+      ]
+    ],
+    [
+      "The squirrel buried three acorns beneath the gnarled oak ___.",
+      [
+        "roots",
+        "tree"
+      ]
+    ],
+    [
+      "He adjusted the brass ___ on the microscope to sharpen the image.",
+      [
+        "knob",
+        "dial",
+        "lens"
+      ]
+    ],
+    [
+      "Warm cinnamon aroma drifted from the corner ___ every morning.",
+      [
+        "bakery",
+        "cafe",
+        "kitchen"
+      ]
+    ],
+    [
+      "Please wipe the chalk ___ off the wooden eraser outside.",
+      [
+        "dust"
+      ]
+    ],
+    [
+      "She braided three strands of hemp ___ to make a sturdy handle.",
+      [
+        "rope",
+        "twine",
+        "cord"
+      ]
+    ],
+    [
+      "The harbor tugboat towed the disabled freighter toward the ___.",
+      [
+        "pier",
+        "dock",
+        "port"
+      ]
+    ],
+    [
+      "He stacked split cedar ___ neatly beneath the covered porch.",
+      [
+        "logs",
+        "wood",
+        "firewood"
+      ]
+    ],
+    [
+      "Freshly grated lemon ___ added bright flavor to the butter cookies.",
+      [
+        "zest",
+        "peel",
+        "rind"
+      ]
+    ],
+    [
+      "The astronomer aimed the mirror ___ toward the eastern horizon.",
+      [
+        "telescope"
+      ]
+    ],
+    [
+      "Please latch the chicken ___ securely before dusk.",
+      [
+        "coop",
+        "pen",
+        "gate"
+      ]
+    ],
+    [
+      "She dipped her paintbrush into a jar of cobalt ___.",
+      [
+        "paint",
+        "pigment",
+        "ink"
+      ]
+    ],
+    [
+      "The steep stone ___ wound up toward the medieval watchtower.",
+      [
+        "staircase",
+        "path",
+        "steps"
+      ]
+    ],
+    [
+      "He checked the tide ___ before launching his kayak at dawn.",
+      [
+        "chart",
+        "table",
+        "schedule"
+      ]
+    ],
+    [
+      "Dry pine ___ crackled loudly inside the stone fireplace.",
+      [
+        "needles",
+        "logs",
+        "wood"
+      ]
+    ],
+    [
+      "She pressed a dried fern leaf between the heavy ___ of an atlas.",
+      [
+        "pages"
+      ]
+    ],
+    [
+      "The crossing bell rang as the red safety ___ lowered.",
+      [
+        "gate",
+        "arm",
+        "bar"
+      ]
+    ],
+    [
+      "He poured chilled cider into four pewter ___.",
+      [
+        "mugs",
+        "cups"
+      ]
+    ],
+    [
+      "Please tighten the wing ___ on the folding easel.",
+      [
+        "nut",
+        "screw"
+      ]
+    ],
+    [
+      "The heron stood motionless beside the tall marsh ___.",
+      [
+        "reeds",
+        "grass"
+      ]
+    ],
+    [
+      "She stitched a cotton ___ over the torn elbow of her jacket.",
+      [
+        "patch"
+      ]
+    ],
+    [
+      "He checked the air ___ inside the spare tire before the trip.",
+      [
+        "pressure"
+      ]
+    ],
+    [
+      "Sweet nectar drew hummingbirds to the hanging glass ___.",
+      [
+        "feeder"
+      ]
+    ],
+    [
+      "The baker dusted the marble counter with white ___.",
+      [
+        "flour"
+      ]
+    ],
+    [
+      "Please coil the extension ___ neatly after mowing the lawn.",
+      [
+        "cord"
+      ]
+    ],
+    [
+      "She polished the tarnished silver ___ with a soft flannel rag.",
+      [
+        "tray",
+        "teapot",
+        "spoons"
+      ]
+    ],
+    [
+      "The mountain goat balanced effortlessly on the narrow rock ___.",
+      [
+        "ledge",
+        "ridge"
+      ]
+    ],
+    [
+      "He tucked the folded receipt inside his leather ___.",
+      [
+        "wallet",
+        "pocket"
+      ]
+    ],
+    [
+      "Clear spring water bubbled up from the mossy ___.",
+      [
+        "spring",
+        "pool",
+        "rock"
+      ]
+    ],
+    [
+      "She measured two ounces of vanilla ___ for the custard.",
+      [
+        "extract"
+      ]
+    ],
+    [
+      "The sailmaker patched the torn canvas ___ with heavy thread.",
+      [
+        "sail"
+      ]
+    ],
+    [
+      "Please sweep the dry sawdust off the workshop ___.",
+      [
+        "floor",
+        "bench"
+      ]
+    ],
+    [
+      "He hung a cast-iron ___ over the glowing campfire.",
+      [
+        "pot",
+        "kettle",
+        "skillet"
+      ]
+    ],
+    [
+      "The frost left delicate ice ___ along the bedroom windowpane.",
+      [
+        "patterns",
+        "crystals",
+        "frost"
+      ]
+    ],
+    [
+      "She arranged three beeswax ___ along the center of the table.",
+      [
+        "candles"
+      ]
+    ],
+    [
+      "He checked the wind ___ on the barn roof to see the breeze direction.",
+      [
+        "vane"
+      ]
+    ],
+    [
+      "Please mute your mobile ___ before entering the recital hall.",
+      [
+        "phone",
+        "device"
+      ]
+    ],
+    [
+      "The orchardist pruned dead ___ from the pear trees in February.",
+      [
+        "branches",
+        "limbs",
+        "twigs"
+      ]
+    ],
+    [
+      "She skimmed foam off the simmering berry ___ with a ladle.",
+      [
+        "jam",
+        "syrup",
+        "jelly"
+      ]
+    ],
+    [
+      "He clamped the oak board firmly to the sturdy ___.",
+      [
+        "workbench",
+        "table",
+        "bench"
+      ]
+    ],
+    [
+      "The narrow footbridge swayed slightly above the rushing ___.",
+      [
+        "river",
+        "stream",
+        "creek"
+      ]
+    ],
+    [
+      "Please return the borrowed ___ to the tool shed before dark.",
+      [
+        "rake",
+        "shovel",
+        "ladder"
+      ]
+    ],
+    [
+      "She sealed the handmade envelope with melted red ___.",
+      [
+        "wax"
+      ]
+    ],
+    [
+      "He wore polarized ___ to cut glare off the bright water.",
+      [
+        "sunglasses",
+        "glasses"
+      ]
+    ],
+    [
+      "The weaver threaded dyed wool through the wooden ___.",
+      [
+        "loom"
+      ]
+    ],
+    [
+      "Please check the thermostat ___ before leaving the cabin.",
+      [
+        "setting",
+        "dial"
+      ]
+    ],
+    [
+      "She steeped crushed cardamom pods in hot black ___.",
+      [
+        "tea",
+        "coffee"
+      ]
+    ],
+    [
+      "The seagull dropped a closed clam onto the flat ___.",
+      [
+        "rock",
+        "stone",
+        "pavement"
+      ]
+    ],
+    [
+      "He nailed a small wooden ___ box onto the maple trunk.",
+      [
+        "nest",
+        "bird"
+      ]
+    ],
+    [
+      "Fresh snow muffled every sound across the quiet ___.",
+      [
+        "village",
+        "town",
+        "woods"
+      ]
+    ],
+    [
+      "Please strain the vegetable ___ through a fine wire sieve.",
+      [
+        "broth",
+        "stock",
+        "soup"
+      ]
+    ],
+    [
+      "She wrapped her damp hair in a thick cotton ___.",
+      [
+        "towel"
+      ]
+    ],
+    [
+      "The train whistle echoed faintly across the misty ___.",
+      [
+        "valley",
+        "meadow",
+        "fields"
+      ]
+    ],
+    [
+      "He tightened the leather ___ around his canvas bedroll.",
+      [
+        "straps",
+        "belt"
+      ]
+    ],
+    [
+      "Please place empty glass jars inside the blue ___.",
+      [
+        "bin",
+        "crate"
+      ]
+    ],
+    [
+      "She planted fragrant lavender bushes along the stone ___.",
+      [
+        "walkway",
+        "path",
+        "wall"
+      ]
+    ],
+    [
+      "The mechanic drained old engine ___ into a shallow pan.",
+      [
+        "oil"
+      ]
+    ],
+    [
+      "He lit the brass oil ___ when twilight darkened the porch.",
+      [
+        "lamp",
+        "lantern"
+      ]
+    ],
+    [
+      "Please turn the wooden ___ gently to open the stuck drawer.",
+      [
+        "handle",
+        "knob"
+      ]
+    ],
+    [
+      "She packed crisp pear slices inside a waxed paper ___.",
+      [
+        "bag",
+        "pouch"
+      ]
+    ],
+    [
+      "The lifeguard scanned the horizon through his field ___.",
+      [
+        "binoculars",
+        "glasses"
+      ]
+    ],
+    [
+      "He carved his initials into the wet concrete ___.",
+      [
+        "step",
+        "sidewalk",
+        "slab"
+      ]
+    ],
+    [
+      "Please shake sand out of the beach ___ before entering.",
+      [
+        "towels",
+        "blanket",
+        "shoes"
+      ]
+    ],
+    [
+      "She hung wet watercolor paper from a wooden ___.",
+      [
+        "clip",
+        "clothespin",
+        "line"
+      ]
+    ],
+    [
+      "The old windmill blades turned slowly in the steady ___.",
+      [
+        "breeze",
+        "wind"
+      ]
+    ],
+    [
+      "He brushed dry mud off his canvas ___.",
+      [
+        "boots",
+        "shoes",
+        "pack"
+      ]
+    ],
+    [
+      "Please keep the cellar ___ bolted during storm season.",
+      [
+        "door",
+        "hatch"
+      ]
+    ],
+    [
+      "She sprinkled toasted sesame ___ over the warm noodles.",
+      [
+        "seeds"
+      ]
+    ],
+    [
+      "The blacksmith cooled the glowing horseshoe in a tub of ___.",
+      [
+        "water"
+      ]
+    ],
+    [
+      "He checked the compass ___ before crossing the open moor.",
+      [
+        "needle",
+        "bearing"
+      ]
+    ],
+    [
+      "Please label the freezer bag with today's ___.",
+      [
+        "date"
+      ]
+    ],
+    [
+      "She poured foamy steamed milk over the dark ___.",
+      [
+        "espresso",
+        "coffee"
+      ]
+    ],
+    [
+      "The beaver dragged a freshly chewed willow ___ into the pond.",
+      [
+        "branch",
+        "log",
+        "stick"
+      ]
+    ],
+    [
+      "He taped plastic sheeting over the broken basement ___.",
+      [
+        "window",
+        "pane"
+      ]
+    ],
+    [
+      "Please stir the thick batter until no dry ___ remain.",
+      [
+        "lumps",
+        "clumps"
+      ]
+    ],
+    [
+      "She hung a woven tapestry on the bare plaster ___.",
+      [
+        "wall"
+      ]
+    ],
+    [
+      "The harbor master logged every arriving fishing ___.",
+      [
+        "boat",
+        "vessel"
+      ]
+    ],
+    [
+      "He packed a spare inner ___ inside his saddlebag.",
+      [
+        "tube"
+      ]
+    ],
+    [
+      "Please keep your dogs on a short ___ along the boardwalk.",
+      [
+        "leash"
+      ]
+    ],
+    [
+      "She pressed warm beeswax onto the wooden cutting ___.",
+      [
+        "board"
+      ]
+    ],
+    [
+      "The hikers rested beside a clear alpine ___.",
+      [
+        "lake",
+        "stream",
+        "brook"
+      ]
+    ],
+    [
+      "He tucked two silver coins inside the velvet ___.",
+      [
+        "pouch",
+        "bag",
+        "case"
+      ]
+    ],
+    [
+      "Please rinse the clay pot before planting new ___.",
+      [
+        "seeds",
+        "herbs",
+        "bulbs"
+      ]
+    ],
+    [
+      "She watched fireflies blink above the tall summer ___.",
+      [
+        "grass",
+        "meadow"
+      ]
+    ],
+    [
+      "[HARD] The curator decided to ___ the fragile tapestry from direct sunlight.",
+      [
+        "shield",
+        "protect"
+      ]
+    ],
+    [
+      "[HARD] Careful pruning helps ___ healthy fruit production across older orchards.",
+      [
+        "promote",
+        "sustain",
+        "encourage"
+      ]
+    ],
+    [
+      "[HARD] They reached a ___ compromise that satisfied both neighborhood associations.",
+      [
+        "fair",
+        "workable",
+        "mutual"
+      ]
+    ],
+    [
+      "[HARD] Severe frost can quickly ___ tender blossoms during early spring.",
+      [
+        "damage",
+        "harm",
+        "ruin"
+      ]
+    ],
+    [
+      "[HARD] The architect chose locally quarried stone to ___ the historic facade.",
+      [
+        "match",
+        "preserve",
+        "complement"
+      ]
+    ],
+    [
+      "[HARD] Regular calibration ensures that scientific instruments ___ accurate readings.",
+      [
+        "yield",
+        "provide",
+        "produce"
+      ]
+    ],
+    [
+      "[HARD] Tighter inspection rules helped ___ defects along the packaging line.",
+      [
+        "curb",
+        "reduce",
+        "minimize"
+      ]
+    ],
+    [
+      "[HARD] She offered a ___ summary that clarified every technical step.",
+      [
+        "lucid",
+        "clear",
+        "concise"
+      ]
+    ]
+  ],
+  "E": [
+    "The harbor ferry sounds its horn five minutes before departure.",
+    "Please place empty tin cans inside the blue recycling crate.",
+    "She packed extra wool socks in case the cabin gets cold.",
+    "The maritime museum opens its wooden boat exhibit on Friday.",
+    "He checked the spoke tension on his rear bicycle wheel.",
+    "All camp guests must sign the trail log before hiking.",
+    "We bought fresh blackberries and goat cheese at the stand.",
+    "The plumber tightened the brass fitting beneath the kitchen sink.",
+    "Please rinse the glass jars before removing their paper labels.",
+    "She hung the damp linen tablecloth across the wooden rail.",
+    "The local train arrives at platform three in twelve minutes.",
+    "He wrote the cabin directions on the back of an envelope.",
+    "Our town library lends out telescopes and sewing machines.",
+    "Please switch off the garden spotlight before going to bed.",
+    "The herbalist recommended steeping dried mint leaves for ten minutes.",
+    "We watched fishing trawlers unload crates at the stone pier.",
+    "She reserved two window seats on the scenic mountain rail.",
+    "The corner pharmacy closes at six on Sunday evenings.",
+    "He used a serrated knife to slice the crusty sourdough.",
+    "Please keep bicycles off the wet grass after heavy rain.",
+    "The canyon path grew slippery following yesterday's afternoon shower.",
+    "She stored extra quilt batting inside the cedar chest.",
+    "Our neighbors planted red poppies along their gravel walkway.",
+    "He dialed the wrong area code and reached another city.",
+    "Please check the seal before opening the pickled olives.",
+    "The village bakery pulls hot rye loaves out at seven.",
+    "We waited beneath the stone arch until the hail stopped.",
+    "She learned how to darn wool socks using a wooden egg.",
+    "The park crew painted fresh boundary lines on the court.",
+    "He left his dripping raincoat on the covered front porch.",
+    "Please buckle your life vest before stepping into the canoe.",
+    "The apple orchard presses fresh sweet cider every October.",
+    "She tilted the brass lamp shade to brighten her desk.",
+    "Our youth choir will sing four folk ballads on Saturday.",
+    "He borrowed a posthole digger to fix the pasture fence.",
+    "Please latch the greenhouse door after watering the ferns.",
+    "The coastal forecast predicts calm seas through Sunday evening.",
+    "She tucked her knitted beret inside her coat sleeve.",
+    "The tugboat captain signaled the harbor bridge operator.",
+    "He simmered red lentils with cumin and diced tomatoes.",
+    "Please mark every seed packet with the harvest year.",
+    "The dentist advised flossing gently before brushing at night.",
+    "We followed wooden boardwalk planks across the coastal marsh.",
+    "She ordered iced hibiscus tea with a sprig of mint.",
+    "The rural carrier delivers parcels before noon on Saturdays.",
+    "He measured the hallway niche before ordering the oak bench.",
+    "Please brush dry sand off your sandals outside the door.",
+    "The playhouse dimmed its stage lights two minutes before curtain.",
+    "She mailed the signed grant forms via overnight courier.",
+    "Our physics teacher showed how tuning forks create sound waves.",
+    "He stitched the torn canvas strap on his hiking pack.",
+    "Please store leftover varnish in a cool shaded cabinet.",
+    "The harbor beacons flashed steadily as dusk settled in.",
+    "She gathered wild elderberries along the quiet hedgerow.",
+    "The ranger reminded hikers to carry two liters of water.",
+    "He parked his pickup truck beside the stone barn.",
+    "Please verify the cabin number printed on your key tag.",
+    "The woodworker sanded the maple stool until it shone.",
+    "We heard owls calling across the pine forest at midnight.",
+    "She poured cold well water from the stoneware pitcher.",
+    "The village shuttle stops outside the inn every half hour.",
+    "He left a handwritten thank-you note on the counter.",
+    "Please return the borrowed saw before Sunday afternoon.",
+    "The conservatory displays tropical ferns inside the glass dome.",
+    "She tied the bakery box with red and white twine.",
+    "Our rowing team practiced steady strokes at sunrise.",
+    "He wiped morning condensation off the windshield with a rag.",
+    "Please avoid stepping on the newly planted clover.",
+    "The ferry attendant collected paper stubs at the gangway.",
+    "She found her lost thimble beneath the sewing table.",
+    "The cheese shop displayed aged cheddar wheels behind glass.",
+    "He set the brass kitchen timer for eighteen minutes.",
+    "Please keep the boathouse walkway clear of loose ropes.",
+    "The climbers rested beside a clear mountain tarn at noon.",
+    "She packed waterproof gaiters for the muddy forest trail.",
+    "Our community clinic holds blood pressure checks on Mondays.",
+    "He raked fallen maple leaves off the flagstone path.",
+    "Please lower the radio volume while neighbors are sleeping.",
+    "The archivist explained how paper maps were hand-colored.",
+    "She arranged white cosmos in a tall speckled vase.",
+    "The sailboat crossed the sheltered cove in twenty minutes.",
+    "He checked the brake fluid level before descending the pass.",
+    "Please drop your cabin key inside the wooden return box.",
+    "The cobbler stitched new rubber heels onto my boots.",
+    "We shared warm roasted chestnuts at the winter market.",
+    "She placed spare flashlight bulbs inside the tin box.",
+    "The birding club set up spotting scopes along the dike.",
+    "He tightened the loose brass latch on the garden gate.",
+    "Please confirm your workshop seat by Friday afternoon.",
+    "The barn owl nested quietly inside the wooden rafters.",
+    "She watered the pepper seedlings before sunrise.",
+    "Our lake association organized a shoreline cleanup on Sunday.",
+    "He carried two crates of ripe peaches up the steps.",
+    "Please wear thick leather gloves when clearing blackberry brambles.",
+    "The cellist tuned every string carefully before the recital.",
+    "She finished reading two chapters before the ferry docked.",
+    "The curling rink opens for evening practice at seven.",
+    "He slipped the folded tide chart into his vest pocket.",
+    "Please make sure the woodstove damper is closed safely.",
+    "We watched fishing lanterns bob gently across the bay.",
+    "The weaver wound indigo yarn onto a wooden shuttle.",
+    "Please label the spice tins before stacking the shelf.",
+    "He sharpened the garden shears on a wet whetstone.",
+    "She baked ginger scones for the Sunday book club.",
+    "The lighthouse keeper logged wind speeds every four hours.",
+    "We spotted three harbor seals basking on flat rocks.",
+    "Please keep the pantry latch closed during humid weather.",
+    "He replaced the cracked porcelain handle on the faucet.",
+    "She pressed fresh mint leaves into sparkling lemonade.",
+    "The carpenter fitted oak wedges into the loose chair.",
+    "We heard distant thunder rolling across the wheat fields.",
+    "Please rinse the paint rollers immediately after use.",
+    "He packed a spare headlamp inside his waterproof drybag.",
+    "She arranged dried wheat stalks in an earthen crock.",
+    "The ski patrol checked snow depth along the north bowl.",
+    "Please check whether the garden spigot is dripping.",
+    "He glued the split wooden spoon with food-safe resin.",
+    "We watched swallows swoop low over the evening pond.",
+    "She hung copper pots from hooks above the stove.",
+    "The ferry deckhands swept seawater off the upper deck.",
+    "Please tighten the tripod screw before mounting the lens.",
+    "He brewed dark chicory coffee in a tin percolator.",
+    "[HARD] Although the mountain bridge reopened by noon, heavy freight trucks remained detoured.",
+    "[HARD] The conservator noted that medieval manuscripts require stable humidity year-round.",
+    "[HARD] Unexpected fog along the shipping channel delayed three container vessels overnight.",
+    "[HARD] Before restoring any antique clockwork, technicians photograph every gear arrangement.",
+    "[HARD] Neither the harbourmaster nor the coastguard expected such rapid tidal surges.",
+    "[HARD] Unless the greenhouse vents open automatically, midday heat may stress young plants.",
+    "[HARD] Having cataloged every donated painting, the curator published a digital index.",
+    "[HARD] Despite several brief power flickers, the observatory recorded the entire eclipse."
+  ],
+  "F": [
+    [
+      "Pauline planned to serve chilled gazpacho for her backyard dinner, only to discover her blender lid was missing. She borrowed a neighbor's immersion blender, pureed the ripe tomatoes smoothly, and served the soup right on time.",
+      [
+        [
+          "pauline"
+        ],
+        [
+          "gazpacho",
+          "soup"
+        ],
+        [
+          "blender",
+          "lid"
+        ],
+        [
+          "neighbor",
+          "borrowed"
+        ],
+        [
+          "tomatoes",
+          "served"
+        ]
+      ]
+    ],
+    [
+      "While sketching beside the harbor, Owen dropped his favorite fountain pen between two wooden pier planks. Using a magnet tied to fishing line from his tackle box, he lifted the metal cap cleanly out of the gap.",
+      [
+        [
+          "owen",
+          "harbor"
+        ],
+        [
+          "fountain pen",
+          "dropped"
+        ],
+        [
+          "pier planks"
+        ],
+        [
+          "magnet",
+          "fishing line"
+        ],
+        [
+          "lifted"
+        ]
+      ]
+    ],
+    [
+      "Grace arrived at the county fair with a basket of peach preserves, only to find her assigned booth lacked a tablecloth. A nearby quilt vendor lent her a spare checkered cloth so her jars looked neat for judging.",
+      [
+        [
+          "grace",
+          "fair"
+        ],
+        [
+          "peach preserves",
+          "jars"
+        ],
+        [
+          "tablecloth",
+          "lacked"
+        ],
+        [
+          "quilt vendor",
+          "lent"
+        ],
+        [
+          "judging"
+        ]
+      ]
+    ],
+    [
+      "During a coastal bike tour, Victor heard a metallic rattle near his rear rack. Stopping at a roadside bench, he found a loose bolt, tightened it with a multi-tool, and reached the lighthouse before sunset.",
+      [
+        [
+          "victor",
+          "bike"
+        ],
+        [
+          "rattle",
+          "rear rack"
+        ],
+        [
+          "loose bolt"
+        ],
+        [
+          "multi-tool",
+          "tightened"
+        ],
+        [
+          "lighthouse",
+          "sunset"
+        ]
+      ]
+    ],
+    [
+      "Leila wanted to photograph owls at dusk in the pine woods, but her camera battery died after two shots. She swapped in a spare battery warmed inside her coat pocket and captured clear images before dark.",
+      [
+        [
+          "leila",
+          "owls"
+        ],
+        [
+          "battery died",
+          "camera"
+        ],
+        [
+          "spare battery"
+        ],
+        [
+          "coat pocket"
+        ],
+        [
+          "images",
+          "captured"
+        ]
+      ]
+    ],
+    [
+      "When the town ferry's card reader lost cellular signal mid-boarding, passengers worried they would miss the crossing. The purser wrote down ticket numbers on a paper manifest and collected fares at the destination dock.",
+      [
+        [
+          "ferry",
+          "card reader"
+        ],
+        [
+          "signal",
+          "lost"
+        ],
+        [
+          "purser"
+        ],
+        [
+          "paper manifest",
+          "ticket"
+        ],
+        [
+          "destination dock"
+        ]
+      ]
+    ],
+    [
+      "Mateo tried to open his greenhouse door after a freezing night, but ice had sealed the bottom track. He poured warm salt water along the metal groove, freed the sliding frame, and checked on his citrus trees.",
+      [
+        [
+          "mateo",
+          "greenhouse"
+        ],
+        [
+          "ice",
+          "sealed"
+        ],
+        [
+          "warm water",
+          "salt"
+        ],
+        [
+          "sliding frame",
+          "freed"
+        ],
+        [
+          "citrus trees"
+        ]
+      ]
+    ],
+    [
+      "Before the outdoor jazz concert began, wind blew several sheets of music off the bassist's stand. Audience members in the front row quickly gathered the pages and clipped them down with wooden clothespins.",
+      [
+        [
+          "jazz concert",
+          "wind"
+        ],
+        [
+          "sheet music",
+          "blew"
+        ],
+        [
+          "bassist"
+        ],
+        [
+          "front row",
+          "gathered"
+        ],
+        [
+          "clothespins"
+        ]
+      ]
+    ],
+    [
+      "Nora packed homemade cinnamon granola for a train journey, forgetting to bring a spoon. At the station kiosk, she bought a cup of yogurt that came with a wooden spoon, solving her breakfast problem.",
+      [
+        [
+          "nora",
+          "train"
+        ],
+        [
+          "granola",
+          "spoon"
+        ],
+        [
+          "station kiosk"
+        ],
+        [
+          "yogurt"
+        ],
+        [
+          "breakfast"
+        ]
+      ]
+    ],
+    [
+      "While painting his porch ceiling, Devon accidentally kicked over a small tray of white primer. He immediately spread old newspapers over the spill, wiped the boards clean with mineral spirits, and saved the wood finish.",
+      [
+        [
+          "devon",
+          "painting"
+        ],
+        [
+          "primer",
+          "spilled"
+        ],
+        [
+          "newspapers"
+        ],
+        [
+          "mineral spirits",
+          "wiped"
+        ],
+        [
+          "wood finish"
+        ]
+      ]
+    ],
+    [
+      "Caleb set out to bake rye sourdough loaves, but realized his digital kitchen scale had a dead battery. He used standard measuring cups and a recipe conversion chart instead, producing two crisp, well-risen loaves.",
+      [
+        [
+          "caleb",
+          "sourdough"
+        ],
+        [
+          "scale",
+          "dead battery"
+        ],
+        [
+          "measuring cups"
+        ],
+        [
+          "conversion chart"
+        ],
+        [
+          "loaves"
+        ]
+      ]
+    ],
+    [
+      "During an autumn hike, Simone noticed storm clouds rolling over the ridge faster than expected. She turned back at the halfway cairn, followed the marked shortcut through the pines, and reached her car dry.",
+      [
+        [
+          "simone",
+          "hike"
+        ],
+        [
+          "storm clouds",
+          "ridge"
+        ],
+        [
+          "turned back"
+        ],
+        [
+          "shortcut",
+          "pines"
+        ],
+        [
+          "car",
+          "dry"
+        ]
+      ]
+    ],
+    [
+      "When the bakery's espresso grinder jammed during the morning rush, customers waited patiently in line. The barista switched to a manual hand grinder for ten minutes until a technician cleared a stray coffee stone.",
+      [
+        [
+          "bakery",
+          "grinder jammed"
+        ],
+        [
+          "morning rush"
+        ],
+        [
+          "barista",
+          "manual"
+        ],
+        [
+          "technician"
+        ],
+        [
+          "coffee stone"
+        ]
+      ]
+    ],
+    [
+      "Arthur wanted to mail a framed watercolor to his sister, but had no rigid cardboard corners at home. He cut folded strips from an empty cereal box, taped them securely over each corner, and shipped it safely.",
+      [
+        [
+          "arthur",
+          "watercolor"
+        ],
+        [
+          "cardboard corners"
+        ],
+        [
+          "cereal box",
+          "cut"
+        ],
+        [
+          "taped"
+        ],
+        [
+          "shipped"
+        ]
+      ]
+    ],
+    [
+      "While weeding the community herb spiral, Farah uncovered a cracked terracotta irrigation pipe leaking beneath the thyme. She shut off the drip valve, slipped a rubber sleeve over the crack, and restored steady flow.",
+      [
+        [
+          "farah",
+          "herb"
+        ],
+        [
+          "pipe",
+          "cracked"
+        ],
+        [
+          "drip valve"
+        ],
+        [
+          "rubber sleeve"
+        ],
+        [
+          "flow",
+          "restored"
+        ]
+      ]
+    ],
+    [
+      "Before a twilight kayak tour, guides noticed one bow lantern had dim batteries. They swapped the bulb unit for a solar-charged clip light from the boathouse, keeping all eight boats clearly visible on the water.",
+      [
+        [
+          "kayak tour",
+          "lantern"
+        ],
+        [
+          "dim batteries"
+        ],
+        [
+          "solar",
+          "clip light"
+        ],
+        [
+          "boathouse"
+        ],
+        [
+          "visible"
+        ]
+      ]
+    ],
+    [
+      "When heavy rain flooded the footpath behind the elementary school, students struggled to cross without soaking their shoes. Custodians laid down three wooden pallets as a temporary walkway until drainage cleared.",
+      [
+        [
+          "rain",
+          "flooded"
+        ],
+        [
+          "footpath",
+          "school"
+        ],
+        [
+          "custodians"
+        ],
+        [
+          "wooden pallets",
+          "walkway"
+        ],
+        [
+          "drainage"
+        ]
+      ]
+    ],
+    [
+      "Julian arrived at the community woodshop to plane a walnut plank, only to find the dust collector bag completely full. He emptied the sawdust into compost bins, reattached the canvas collar, and finished his project.",
+      [
+        [
+          "julian",
+          "woodshop"
+        ],
+        [
+          "dust collector",
+          "full"
+        ],
+        [
+          "sawdust",
+          "compost"
+        ],
+        [
+          "reattached"
+        ],
+        [
+          "walnut"
+        ]
+      ]
+    ],
+    [
+      "While tuning an antique upright piano, Marta discovered one felt hammer had come unglued from its wooden stem. She applied warm hide glue, clamped it gently for twenty minutes, and tested the key cleanly.",
+      [
+        [
+          "marta",
+          "piano"
+        ],
+        [
+          "hammer",
+          "unglued"
+        ],
+        [
+          "hide glue"
+        ],
+        [
+          "clamped",
+          "twenty minutes"
+        ],
+        [
+          "key"
+        ]
+      ]
+    ],
+    [
+      "During a weekend regatta, a sudden gust snapped the halyard rope on Maya's small sailboat. She paddled calmly back to the floating dock, threaded a spare line through the pulley, and rejoined the afternoon race.",
+      [
+        [
+          "maya",
+          "regatta"
+        ],
+        [
+          "halyard",
+          "snapped"
+        ],
+        [
+          "paddled",
+          "dock"
+        ],
+        [
+          "spare line",
+          "pulley"
+        ],
+        [
+          "race"
+        ]
+      ]
+    ],
+    [
+      "Toby planned to roast root vegetables for dinner, but his oven element stopped heating halfway through preheat. He chopped the carrots and parsnips smaller and pan-roasted them in a cast-iron skillet on the stovetop.",
+      [
+        [
+          "toby",
+          "oven"
+        ],
+        [
+          "stopped heating"
+        ],
+        [
+          "carrots",
+          "parsnips"
+        ],
+        [
+          "cast-iron skillet"
+        ],
+        [
+          "stovetop"
+        ]
+      ]
+    ],
+    [
+      "When the village bookstore's awning rope frayed in high wind, passersby worried the canvas would tear. The shop owner climbed a stepstool, tied a fresh nylon cord to the cleat, and rolled the awning safely shut.",
+      [
+        [
+          "bookstore",
+          "awning"
+        ],
+        [
+          "rope frayed",
+          "wind"
+        ],
+        [
+          "stepstool"
+        ],
+        [
+          "nylon cord",
+          "cleat"
+        ],
+        [
+          "rolled shut"
+        ]
+      ]
+    ],
+    [
+      "While cataloging old glass lantern slides, Dr. Lin noticed faint dust smudging a nineteenth-century harbor scene. Using a soft camel-hair brush and compressed air bulb, she cleaned the glass without scratching the emulsion.",
+      [
+        [
+          "dr. lin",
+          "lantern slides"
+        ],
+        [
+          "dust",
+          "harbor"
+        ],
+        [
+          "camel-hair brush"
+        ],
+        [
+          "air bulb"
+        ],
+        [
+          "emulsion"
+        ]
+      ]
+    ],
+    [
+      "Before an early frost hit the valley, Carmen hurried to cover her late-blooming tomato vines. Running short of burlap sheets, she draped clean cotton bedsheets over wooden stakes, saving every green fruit overnight.",
+      [
+        [
+          "carmen",
+          "frost"
+        ],
+        [
+          "tomato vines"
+        ],
+        [
+          "burlap",
+          "bedsheets"
+        ],
+        [
+          "wooden stakes"
+        ],
+        [
+          "saved"
+        ]
+      ]
+    ],
+    [
+      "When a power surge tripped the aquarium's main filter pump, fish began swimming near the surface for oxygen. Staff quickly plugged a battery-powered air stone into each tank until electricians reset the breaker.",
+      [
+        [
+          "aquarium",
+          "pump"
+        ],
+        [
+          "power surge"
+        ],
+        [
+          "oxygen"
+        ],
+        [
+          "battery",
+          "air stone"
+        ],
+        [
+          "breaker"
+        ]
+      ]
+    ],
+    [
+      "While hiking along a pebble beach, Kenji spotted a juvenile seal tangled in discarded fishing twine. Keeping a calm distance, he called the marine rescue hotline and waited until rangers arrived to cut it free.",
+      [
+        [
+          "kenji",
+          "beach"
+        ],
+        [
+          "seal",
+          "fishing twine"
+        ],
+        [
+          "rescue hotline"
+        ],
+        [
+          "rangers"
+        ],
+        [
+          "cut free"
+        ]
+      ]
+    ],
+    [
+      "During a busy Saturday lunch at the harbor cafe, the dishwasher drain hose popped loose behind the counter. The line cook shut the valve, pushed the clamp back tight with pliers, and mopped the floor in five minutes.",
+      [
+        [
+          "cafe",
+          "hose"
+        ],
+        [
+          "popped loose"
+        ],
+        [
+          "line cook"
+        ],
+        [
+          "clamp",
+          "pliers"
+        ],
+        [
+          "mopped"
+        ]
+      ]
+    ],
+    [
+      "Sophia tried to unlock her bicycle outside the library, but cold rain had rusted the brass keyhole shut. She warmed the key with her hands, applied a drop of chain oil from her saddlebag, and turned the lock open.",
+      [
+        [
+          "sophia",
+          "bicycle"
+        ],
+        [
+          "keyhole",
+          "rusted"
+        ],
+        [
+          "library"
+        ],
+        [
+          "chain oil"
+        ],
+        [
+          "unlocked"
+        ]
+      ]
+    ],
+    [
+      "When the town's historic clock tower stopped chiming at noon, residents feared a broken gear. The caretaker climbed the spiral stairs, cleared a pigeon nest blocking the pendulum, and set the hands back on time.",
+      [
+        [
+          "clock tower",
+          "stopped"
+        ],
+        [
+          "caretaker"
+        ],
+        [
+          "spiral stairs"
+        ],
+        [
+          "pigeon nest",
+          "pendulum"
+        ],
+        [
+          "on time"
+        ]
+      ]
+    ],
+    [
+      "Before leading a night stargazing group, Amir realized his laser pointer batteries were drained. He switched to a bright red-filtered flashlight beam to point out constellations without spoiling anyone's night vision.",
+      [
+        [
+          "amir",
+          "stargazing"
+        ],
+        [
+          "laser pointer",
+          "batteries"
+        ],
+        [
+          "red-filtered flashlight"
+        ],
+        [
+          "constellations"
+        ],
+        [
+          "night vision"
+        ]
+      ]
+    ],
+    [
+      "While pressing apples at a fall harvest festival, the wooden cider press screw began to squeak loudly. Organizers brushed food-grade beeswax onto the iron threads, turning the handle smoothly for the rest of the day.",
+      [
+        [
+          "cider press",
+          "apples"
+        ],
+        [
+          "squeak"
+        ],
+        [
+          "beeswax"
+        ],
+        [
+          "iron threads"
+        ],
+        [
+          "smoothly"
+        ]
+      ]
+    ],
+    [
+      "Elena ordered fresh oysters for a coastal supper, only to realize nobody had packed a shucking knife. Her uncle borrowed a blunt butter knife and thick oven mitt from the cottage kitchen, opening every shell safely.",
+      [
+        [
+          "elena",
+          "oysters"
+        ],
+        [
+          "shucking knife"
+        ],
+        [
+          "uncle",
+          "butter knife"
+        ],
+        [
+          "oven mitt"
+        ],
+        [
+          "opened"
+        ]
+      ]
+    ],
+    [
+      "During a morning bird count, strong gusts rattled the wooden blind's loose shutter. Volunteer birders wedged a folded pine twig into the latch, quieting the noise so they could hear warblers singing clearly.",
+      [
+        [
+          "bird count",
+          "wind"
+        ],
+        [
+          "shutter",
+          "rattled"
+        ],
+        [
+          "pine twig",
+          "latch"
+        ],
+        [
+          "warblers"
+        ],
+        [
+          "hear"
+        ]
+      ]
+    ],
+    [
+      "When a sudden hailstorm battered the farmers' market tents, shoppers huddled beneath the central awning. Vendors lowered their canopy poles by a foot to shed pooling rainwater and kept all produce crates dry.",
+      [
+        [
+          "hailstorm",
+          "market"
+        ],
+        [
+          "tents",
+          "awning"
+        ],
+        [
+          "lowered",
+          "poles"
+        ],
+        [
+          "rainwater"
+        ],
+        [
+          "produce dry"
+        ]
+      ]
+    ],
+    [
+      "While restoring an old cedar chest, Tariq found one brass corner bracket bent out of shape. He placed it on a steel block, tapped it flat with a rawhide mallet, and polished it to match the lid.",
+      [
+        [
+          "tariq",
+          "cedar chest"
+        ],
+        [
+          "brass bracket",
+          "bent"
+        ],
+        [
+          "steel block"
+        ],
+        [
+          "rawhide mallet"
+        ],
+        [
+          "polished"
+        ]
+      ]
+    ],
+    [
+      "Naomi packed sketchbooks for a ferry trip, only to realize she left her graphite pencils on her desk. At the harbor gift shop, she bought a box of colored chalks and drew vibrant coastal cliffs instead.",
+      [
+        [
+          "naomi",
+          "ferry"
+        ],
+        [
+          "pencils",
+          "left"
+        ],
+        [
+          "gift shop"
+        ],
+        [
+          "colored chalks"
+        ],
+        [
+          "cliffs"
+        ]
+      ]
+    ],
+    [
+      "When the botanical garden's koi pond pump clogged with autumn maple leaves, water overflowed the stone rim. Groundskeeper Mei scooped out the wet leaves with a mesh net and cleared the intake screen.",
+      [
+        [
+          "koi pond",
+          "clogged"
+        ],
+        [
+          "maple leaves"
+        ],
+        [
+          "mei",
+          "net"
+        ],
+        [
+          "intake screen"
+        ],
+        [
+          "overflowed"
+        ]
+      ]
+    ],
+    [
+      "Before a school science demonstration, the glass prism rolled off the cart and chipped along one edge. The teacher taped black paper over the sharp corner, allowing students to project clean rainbows safely.",
+      [
+        [
+          "science",
+          "prism"
+        ],
+        [
+          "chipped"
+        ],
+        [
+          "teacher",
+          "black paper"
+        ],
+        [
+          "corner"
+        ],
+        [
+          "rainbows"
+        ]
+      ]
+    ],
+    [
+      "While crossing a snowy meadow on cross-country skis, Henrik snapped one bamboo pole strap. He knotted a spare shoelace from his pack around the grip and glided comfortably back to the warming hut.",
+      [
+        [
+          "henrik",
+          "skis"
+        ],
+        [
+          "pole strap",
+          "snapped"
+        ],
+        [
+          "shoelace",
+          "knotted"
+        ],
+        [
+          "warming hut"
+        ],
+        [
+          "glided"
+        ]
+      ]
+    ],
+    [
+      "During a neighborhood potluck, the electric slow cooker cord slipped out behind the buffet table. Noticing the chili cooling down, the host plugged it firmly into a wall outlet and stirred it warm again.",
+      [
+        [
+          "potluck",
+          "slow cooker"
+        ],
+        [
+          "cord slipped"
+        ],
+        [
+          "chili",
+          "cooling"
+        ],
+        [
+          "wall outlet"
+        ],
+        [
+          "warm"
+        ]
+      ]
+    ],
+    [
+      "When the ferry foghorn switch stuck open for thirty seconds, crew members rushed to the bridge. The engineer cut power to the relay box, cleaned a corroded contact pin, and restored normal signal blasts.",
+      [
+        [
+          "ferry",
+          "foghorn"
+        ],
+        [
+          "stuck"
+        ],
+        [
+          "engineer"
+        ],
+        [
+          "relay box",
+          "corroded"
+        ],
+        [
+          "restored"
+        ]
+      ]
+    ],
+    [
+      "While glazing ceramic mugs in her garage studio, Priya ran short of clear dip glaze at the bottom of the bucket. She poured the remaining glaze into a narrow pitcher, dipping each mug cleanly one by one.",
+      [
+        [
+          "priya",
+          "ceramic mugs"
+        ],
+        [
+          "glaze",
+          "short"
+        ],
+        [
+          "narrow pitcher"
+        ],
+        [
+          "dipping"
+        ],
+        [
+          "studio"
+        ]
+      ]
+    ],
+    [
+      "On the morning of a charity five-kilometer run, wind blew over three directional signs near the park lake. Early volunteers anchored the wooden stakes with sandbags so every runner stayed on the right course.",
+      [
+        [
+          "charity run",
+          "wind"
+        ],
+        [
+          "signs",
+          "blew over"
+        ],
+        [
+          "volunteers"
+        ],
+        [
+          "sandbags"
+        ],
+        [
+          "course"
+        ]
+      ]
+    ],
+    [
+      "While brewing herbal tea at a mountain hut, Rosa discovered the wire mesh strainer had torn along the rim. She lined a funnel with a clean coffee filter, pouring clear, leaf-free tea into every mug.",
+      [
+        [
+          "rosa",
+          "mountain hut"
+        ],
+        [
+          "strainer",
+          "torn"
+        ],
+        [
+          "coffee filter",
+          "funnel"
+        ],
+        [
+          "herbal tea"
+        ],
+        [
+          "mug"
+        ]
+      ]
+    ],
+    [
+      "When a wooden gatepost rotted near the sheep pasture, two lambs wandered onto the lane. Farmer Grant guided them back inside, drove a temporary steel T-post, and wired the gate shut until weekend.",
+      [
+        [
+          "gatepost",
+          "rotted"
+        ],
+        [
+          "lambs",
+          "lane"
+        ],
+        [
+          "grant"
+        ],
+        [
+          "steel post"
+        ],
+        [
+          "wired"
+        ]
+      ]
+    ],
+    [
+      "Before an evening puppet show at the library, the stage curtain rod sagged in the center. Librarians tied a length of fishing line from the middle ring to an overhead beam, lifting the fabric straight.",
+      [
+        [
+          "puppet show",
+          "library"
+        ],
+        [
+          "curtain rod",
+          "sagged"
+        ],
+        [
+          "fishing line"
+        ],
+        [
+          "overhead beam"
+        ],
+        [
+          "straight"
+        ]
+      ]
+    ],
+    [
+      "While biking home after dusk, Liam noticed his rear red taillight flickering weakly. He stopped under a streetlamp, tightened the loose battery cap with a coin, and rode the rest of the way brightly lit.",
+      [
+        [
+          "liam",
+          "biking"
+        ],
+        [
+          "taillight",
+          "flickering"
+        ],
+        [
+          "streetlamp"
+        ],
+        [
+          "coin",
+          "battery cap"
+        ],
+        [
+          "brightly lit"
+        ]
+      ]
+    ],
+    [
+      "During a coastal tide-pool walk, students found a glass jar wedged tightly between wet boulders. Using a flat driftwood stick as a lever, the naturalist freed the jar and packed it out for recycling.",
+      [
+        [
+          "tide-pool",
+          "students"
+        ],
+        [
+          "glass jar",
+          "boulders"
+        ],
+        [
+          "driftwood stick"
+        ],
+        [
+          "naturalist"
+        ],
+        [
+          "recycling"
+        ]
+      ]
+    ],
+    [
+      "When the town theater's ticket printer ran out of ink ribbon before a matinee, a line backed up to the sidewalk. Ushers tore numbered paper stubs from a backup roll and seated every guest on schedule.",
+      [
+        [
+          "theater",
+          "ticket printer"
+        ],
+        [
+          "ink ribbon"
+        ],
+        [
+          "ushers"
+        ],
+        [
+          "paper stubs"
+        ],
+        [
+          "on schedule"
+        ]
+      ]
+    ],
+    [
+      "While roasting chestnuts over an outdoor brazier, Omar noticed the handle getting too hot to hold. He wrapped a folded damp towel around the iron grip, shaking the pan evenly without burning his hand.",
+      [
+        [
+          "omar",
+          "chestnuts"
+        ],
+        [
+          "handle",
+          "hot"
+        ],
+        [
+          "damp towel"
+        ],
+        [
+          "iron grip"
+        ],
+        [
+          "shaking"
+        ]
+      ]
+    ],
+    [
+      "Before a weekend pottery sale, rain seeped under the canvas tent flap toward cardboard boxes. Organizers stacked all cartons onto wooden display crates, keeping every handmade bowl dry until morning.",
+      [
+        [
+          "pottery sale",
+          "rain"
+        ],
+        [
+          "tent flap"
+        ],
+        [
+          "cardboard boxes"
+        ],
+        [
+          "wooden crates"
+        ],
+        [
+          "dry"
+        ]
+      ]
+    ],
+    [
+      "While sailing across a calm inlet, Tessa dropped the brass tiller pin overboard while adjusting the rudder. She slipped a spare stainless bolt from her toolbox into the bracket and steered safely back to shore.",
+      [
+        [
+          "tessa",
+          "sailing"
+        ],
+        [
+          "tiller pin",
+          "dropped"
+        ],
+        [
+          "stainless bolt",
+          "toolbox"
+        ],
+        [
+          "rudder"
+        ],
+        [
+          "shore"
+        ]
+      ]
+    ],
+    [
+      "When the neighborhood book-swap box door swelled shut after heavy rain, readers couldn't open it. A retired carpenter planed a millimeter off the oak edge and rubbed candle wax along the frame.",
+      [
+        [
+          "book-swap",
+          "swelled shut"
+        ],
+        [
+          "rain"
+        ],
+        [
+          "carpenter",
+          "planed"
+        ],
+        [
+          "candle wax"
+        ],
+        [
+          "oak"
+        ]
+      ]
+    ],
+    [
+      "During an indoor badminton tournament, a shuttlecock lodged high inside the gymnasium rafters. Custodians used a telescoping window-washing pole to tap it free so the semifinal match could resume.",
+      [
+        [
+          "badminton",
+          "shuttlecock"
+        ],
+        [
+          "rafters"
+        ],
+        [
+          "custodians"
+        ],
+        [
+          "telescoping pole"
+        ],
+        [
+          "match"
+        ]
+      ]
+    ],
+    [
+      "While preparing strawberry shortcake for guests, Nadia realized her whipped cream lacked vanilla extract. She grated fresh orange zest and a pinch of nutmeg into the cream, earning compliments from everyone.",
+      [
+        [
+          "nadia",
+          "shortcake"
+        ],
+        [
+          "vanilla extract",
+          "lacked"
+        ],
+        [
+          "orange zest",
+          "nutmeg"
+        ],
+        [
+          "whipped cream"
+        ],
+        [
+          "compliments"
+        ]
+      ]
+    ],
+    [
+      "When a fallen cedar limb blocked the narrow driveway before work, Ben couldn't back out his car. He sawed the smaller branches with a folding pruning saw and dragged the trunk clear in ten minutes.",
+      [
+        [
+          "ben",
+          "driveway"
+        ],
+        [
+          "cedar limb",
+          "blocked"
+        ],
+        [
+          "pruning saw"
+        ],
+        [
+          "dragged"
+        ],
+        [
+          "ten minutes"
+        ]
+      ]
+    ],
+    [
+      "Before a morning rowing practice, frost coated the wooden oars stacked outside the shed. Athletes poured buckets of cool river water over the blades to melt the ice without warping the varnish.",
+      [
+        [
+          "rowing",
+          "frost"
+        ],
+        [
+          "wooden oars"
+        ],
+        [
+          "river water"
+        ],
+        [
+          "melt",
+          "ice"
+        ],
+        [
+          "varnish"
+        ]
+      ]
+    ],
+    [
+      "While organizing vintage postcards at the historical society, Claire found several stuck gently to old album paper. Holding the pages over warm steam from a kettle, she lifted each card cleanly intact.",
+      [
+        [
+          "claire",
+          "postcards"
+        ],
+        [
+          "stuck",
+          "album"
+        ],
+        [
+          "steam",
+          "kettle"
+        ],
+        [
+          "lifted"
+        ],
+        [
+          "intact"
+        ]
+      ]
+    ],
+    [
+      "During a summer picnic by the creek, ants discovered an open jar of fig jam on the blanket. Moving quickly, the family set the jar inside a shallow bowl of water, creating a moat that kept ants out.",
+      [
+        [
+          "picnic",
+          "ants"
+        ],
+        [
+          "fig jam"
+        ],
+        [
+          "bowl of water"
+        ],
+        [
+          "moat"
+        ],
+        [
+          "kept out"
+        ]
+      ]
+    ],
+    [
+      "When a windstorm knocked the weathervane crooked atop the red barn, farmhands worried it would fall. Using an extension ladder and adjustable wrench, they straightened the iron shaft and tightened every bolt.",
+      [
+        [
+          "windstorm",
+          "weathervane"
+        ],
+        [
+          "barn"
+        ],
+        [
+          "ladder",
+          "wrench"
+        ],
+        [
+          "straightened"
+        ],
+        [
+          "tightened"
+        ]
+      ]
+    ]
+  ]
+};
+
+let activeItems = [];
+let n = 0, ans = [], mt = [], meta = {}, seen = {}, tm = null;
+let currentSessionToken = 0;
+let rec = null, micReady = false, micStream = null, recActive = false, wantMic = false, micBlocked = false;
+let currentMode = 'drill';
+let selectedDrillPart = 'A';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const fix = s => String(s).replace(/[’‘]/g, "'").replace(/[“”]/g, '"').trim();
+
+const NUM_WORDS = {
+  '0':'zero','1':'one','2':'two','3':'three','4':'four','5':'five','6':'six','7':'seven',
+  '8':'eight','9':'nine','10':'ten','11':'eleven','12':'twelve','13':'thirteen','14':'fourteen',
+  '15':'fifteen','16':'sixteen','17':'seventeen','18':'eighteen','19':'nineteen','20':'twenty',
+  '30':'thirty','35':'thirty-five','40':'forty','45':'forty-five','50':'fifty','60':'sixty',
+  '70':'seventy','80':'eighty','90':'ninety','100':'hundred'
+};
+
+function phonKey(w) {
+  let s = (w || '').toLowerCase().replace(/[^a-z]/g, '');
+  if (!s) return '';
+  s = s.replace(/ph/g, 'f').replace(/gh/g, '').replace(/^kn/, 'n').replace(/^wr/, 'r')
+       .replace(/qu/g, 'kw').replace(/ck/g, 'k').replace(/c([eiy])/g, 's$1').replace(/c/g, 'k')
+       .replace(/th/g, 't').replace(/dh/g, 'd').replace(/[sz]h/g, 's').replace(/ch/g, 's')
+       .replace(/v/g, 'w').replace(/z/g, 's').replace(/x/g, 'ks')
+       .replace(/(.)\1+/g, '$1');
+  if (s.length > 2) s = s[0] + s.slice(1).replace(/[aeiouyh]/g, '');
+  return s;
+}
+
+function isCloseSounding(a, b) {
+  if (!a || !b) return false;
+  if (a === b) return true;
+  if (NUM_WORDS[a] === b || NUM_WORDS[b] === a) return true;
+  if (b.endsWith('ed') && b.slice(0, -2) === a) return true;
+  if (b.endsWith('d') && b.slice(0, -1) === a) return true;
+  if (a.endsWith('ed') && a.slice(0, -2) === b) return true;
+  if (b.endsWith('s') && b.slice(0, -1) === a) return true;
+  if (a.endsWith('s') && a.slice(0, -1) === b) return true;
+  if (b.endsWith('es') && b.slice(0, -2) === a) return true;
+  if (b.endsWith('ing') && b.slice(0, -3) === a) return true;
+  if (a.length >= 3 && b.length >= 3) {
+    const ka = phonKey(a), kb = phonKey(b);
+    if (ka && kb && ka === kb && Math.abs(a.length - b.length) <= 2) return true;
+  }
+  if (a.length >= 3 && b.length >= 3 && Math.abs(a.length - b.length) <= 1) {
+    const sim = lcs(a, b) / Math.max(a.length, b.length);
+    if (sim >= 0.75) return true;
+  }
+  return false;
+}
+
+function phoneticRepair(recognized, target) {
+  if (!recognized || !target) return recognized;
+  const rawWords = recognized.split(/\s+/);
+  const targetWords = target.toLowerCase().replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean);
+  const merged = [];
+
+  for (let i = 0; i < rawWords.length; i++) {
+    const w1 = rawWords[i].toLowerCase().replace(/[^a-z0-9']/g, '');
+    if (i + 1 < rawWords.length) {
+      const w2 = rawWords[i + 1].toLowerCase().replace(/[^a-z0-9']/g, '');
+      const joined = w1 + w2;
+      if (targetWords.includes(joined)) {
+        merged.push(joined);
+        i++;
+        continue;
+      }
+    }
+    merged.push(rawWords[i]);
+  }
+
+  const repaired = merged.map(w => {
+    const cleanW = w.toLowerCase().replace(/[^a-z0-9']/g, '');
+    if (NUM_WORDS[cleanW] && targetWords.includes(NUM_WORDS[cleanW])) return NUM_WORDS[cleanW];
+    for (const tw of targetWords) {
+      if (cleanW === tw) return tw;
+    }
+    for (const tw of targetWords) {
+      if ((cleanW === 'batch' && tw === 'badge') || (cleanW === 'badge' && tw === 'batch')) return tw;
+      if ((cleanW === 'shoes' || cleanW === 'shoe') && tw === 'issues') return tw;
+      if (cleanW === 'cart' && tw === 'card') return tw;
+      if (cleanW === 'off' && tw === 'of') return tw;
+      if (isCloseSounding(cleanW, tw)) return tw;
+    }
+    return w;
+  });
+
+  return repaired.join(' ');
+}
+
+const norm = s => {
+  let str = fix(s).toLowerCase();
+  str = str.replace(/\b(is\s+shoes)\b/g, 'issues');
+  str = str.replace(/\b(is\s+shoe)\b/g, 'issue');
+  return str.replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean);
+};
+
+const tok = s => fix(s).match(/[A-Za-z0-9']+|[^\sA-Za-z0-9']/g) || [];
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+const usedPool = { A: new Set(), B: new Set(), C: new Set(), D: new Set(), E: new Set(), F: new Set() };
+
+function sampleTiered(pool, totalCount, hardTarget, partKey) {
+  const isHard = item => {
+    if (typeof item === 'string') return item.startsWith('[HARD]');
+    if (Array.isArray(item)) {
+      if (Array.isArray(item[0])) {
+        const first = item[0][0];
+        return typeof first === 'string' && first.startsWith('[HARD]');
+      }
+      return typeof item[0] === 'string' && item[0].startsWith('[HARD]');
+    }
+    return false;
+  };
+
+  const used = partKey ? (usedPool[partKey] || (usedPool[partKey] = new Set())) : new Set();
+  const indexed = pool.map((item, idx) => ({ item, idx, hard: isHard(item) }));
+
+  let availHard = indexed.filter(x => x.hard && !used.has(x.idx));
+  let availNorm = indexed.filter(x => !x.hard && !used.has(x.idx));
+
+  if (availHard.length + availNorm.length < totalCount) {
+    used.clear();
+    availHard = indexed.filter(x => x.hard);
+    availNorm = indexed.filter(x => !x.hard);
+  }
+
+  const pickedHard = shuffle(availHard).slice(0, Math.min(hardTarget, availHard.length));
+  const normalTarget = totalCount - pickedHard.length;
+  let pickedNorm = shuffle(availNorm).slice(0, normalTarget);
+
+  if (pickedHard.length + pickedNorm.length < totalCount) {
+    const remaining = indexed.filter(x => !pickedHard.includes(x) && !pickedNorm.includes(x));
+    pickedNorm = pickedNorm.concat(shuffle(remaining).slice(0, totalCount - pickedHard.length - pickedNorm.length));
+  }
+
+  const combined = shuffle([...pickedHard, ...pickedNorm]);
+  combined.forEach(x => used.add(x.idx));
+  return combined.map(x => x.item);
+}
+
+function cleanHardTag(item) {
+  if (typeof item === 'string') return item.replace(/^\[HARD\]\s*/, '');
+  if (Array.isArray(item)) {
+    if (Array.isArray(item[0]) && Array.isArray(item[1])) {
+      const cleanChunks = item[0].map(c => (typeof c === 'string' ? c.replace(/^\[HARD\]\s*/, '') : c));
+      const cleanTargets = item[1].map(t => (typeof t === 'string' ? t.replace(/^\[HARD\]\s*/, '') : t));
+      return [cleanChunks, cleanTargets];
+    }
+    if (Array.isArray(item[0]) && typeof item[1] === 'string' && Array.isArray(item[2])) {
+      const cleanLines = item[0].map(l => (typeof l === 'string' ? l.replace(/^\[HARD\]\s*/, '') : l));
+      const cleanQ = item[1].replace(/^\[HARD\]\s*/, '');
+      return [cleanLines, cleanQ, item[2]];
+    }
+    if (typeof item[0] === 'string' && Array.isArray(item[1])) {
+      return [item[0].replace(/^\[HARD\]\s*/, ''), item[1]];
+    }
+  }
+  return item;
+}
+
+function buildTestSequence(mode, drillPart) {
+  activeItems = [];
+  const targetCount = T_CONFIG[drillPart][4];
+  const hardCount = (drillPart === 'F') ? 0 : Math.min(3, Math.floor(targetCount * 0.25));
+  const sampled = sampleTiered(BANK[drillPart], targetCount, hardCount, drillPart);
+  sampled.forEach((item, idx) => activeItems.push({ part: drillPart, data: cleanHardTag(item), origIdx: idx }));
+}
+
+let V = [], voiceUS = null, voiceGB = null;
+
+function loadVoices() {
+  try {
+    if (!window.speechSynthesis) return;
+    V = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
+    const isGB = v => /^en[-_]GB/i.test(v.lang) || /\b(uk|british|united kingdom|great britain)\b/i.test(v.name);
+    const isUS = v => /^en[-_]US/i.test(v.lang) || /\b(us|u\.s\.|american|united states)\b/i.test(v.name);
+    const gbList = V.filter(isGB);
+    const usList = V.filter(isUS);
+    voiceGB = gbList.find(v => /google|natural|neural|libby|ryan|sonia|george|hazel|susan|daniel|kate|oliver|serena/i.test(v.name)) ||
+              gbList[0] || null;
+    voiceUS = usList.find(v => /google|natural|neural|jenny|aria|guy|david|zira|mark|samantha|alex/i.test(v.name)) ||
+              usList[0] ||
+              V.find(v => v !== voiceGB) ||
+              V[0] || null;
+  } catch (e) {}
+}
+loadVoices();
+if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+function playCueTone(token) {
+  return new Promise(resolve => {
+    if (token !== currentSessionToken) return resolve();
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const actx = new AudioCtx();
+      if (actx.state === 'suspended') actx.resume();
+
+      const osc = actx.createOscillator();
+      const gain = actx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(880, actx.currentTime);
+      gain.gain.setValueAtTime(0.18, actx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + 0.35);
+
+      osc.connect(gain);
+      gain.connect(actx.destination);
+      osc.start();
+      osc.stop(actx.currentTime + 0.35);
+
+      setTimeout(() => {
+        try { actx.close(); } catch(e) {}
+        if (token === currentSessionToken) resolve();
+      }, 380);
+    } catch (e) {
+      resolve();
+    }
+  });
+}
+
+function speakText(text, isBritish, pitch = 1, rate = 0.95, token) {
+  return new Promise(resolve => {
+    if (!window.speechSynthesis || token !== currentSessionToken) return resolve();
+    if (speechSynthesis.paused) speechSynthesis.resume();
+    if (!V.length || !voiceGB || !voiceUS) loadVoices();
+
+    const u = new SpeechSynthesisUtterance(text);
+    const chosenVoice = isBritish ? voiceGB : voiceUS;
+    if (chosenVoice) {
+      u.voice = chosenVoice;
+      u.lang = chosenVoice.lang || (isBritish ? 'en-GB' : 'en-US');
+    } else {
+      u.lang = isBritish ? 'en-GB' : 'en-US';
+    }
+    u.pitch = isBritish ? (pitch * 1.06) : (pitch * 0.94);
+    u.rate = rate;
+
+    let timer = setTimeout(resolve, 14000);
+    u.onend = () => { clearTimeout(timer); resolve(); };
+    u.onerror = () => { clearTimeout(timer); resolve(); };
+
+    speechSynthesis.speak(u);
+  });
+}
+
+const wait = ms => new Promise(r => setTimeout(r, ms));
+
+async function playTaskAudio(part, data, i, token) {
+  await wait(250);
+  if (token !== currentSessionToken) return;
+
+  const isBritish = (i % 2 === 1);
+
+  if (part === 'A' || part === 'E') {
+    await speakText(data, isBritish, 1, part === 'E' ? 0.92 : 0.95, token);
+  } else if (part === 'B') {
+    for (const chunk of data[0]) {
+      if (token !== currentSessionToken) return;
+      await speakText(chunk, isBritish, 1, 0.95, token);
+      await wait(500);
+      if (token !== currentSessionToken) return;
+    }
+  } else if (part === 'C') {
+    const [lines, q] = data;
+    for (let k = 0; k < lines.length; k++) {
+      if (token !== currentSessionToken) return;
+      const speakerIsUK = (k % 2 === 1);
+      const pitch = speakerIsUK ? 1.15 : 0.92;
+      await speakText(lines[k], speakerIsUK, pitch, 0.95, token);
+      await wait(350);
+      if (token !== currentSessionToken) return;
+    }
+    if (token !== currentSessionToken) return;
+    await speakText("Question. " + q, false, 1, 0.95, token);
+  }
+}
+
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+function initRec() {
+  if (rec || !SR) return;
+  try {
+    rec = new SR();
+    rec.lang = 'en-IN';
+    rec.continuous = true;
+    rec.interimResults = true;
+    rec.maxAlternatives = 5;
+
+    rec.onspeechstart = () => { meta.ts = Date.now(); };
+    rec.onspeechend = () => { meta.te = Date.now(); };
+
+    rec.onresult = e => {
+      let fullFinal = '', fullInterim = '';
+      const runAlts = [];
+
+      for (let i = 0; i < e.results.length; ++i) {
+        const res = e.results[i];
+        if (i >= e.resultIndex) {
+          for (let alt = 0; alt < res.length; alt++) {
+            if (res[alt] && res[alt].transcript) {
+              runAlts.push(res[alt].transcript.trim());
+            }
+          }
+        }
+        if (res.isFinal) {
+          fullFinal += res[0].transcript + ' ';
+          meta.conf = res[0].confidence;
+        } else {
+          fullInterim += res[0].transcript;
+        }
+      }
+
+      const sessionCombined = (fullFinal + fullInterim).trim();
+      if (!sessionCombined) return;
+
+      meta.sessionText = sessionCombined;
+      const totalRaw = [meta.committedText || '', sessionCombined].filter(Boolean).join(' ').trim();
+
+      const curr = activeItems[n];
+      let targetText = '';
+      if (curr) {
+        targetText = (curr.part === 'A') ? curr.data : (curr.part === 'B' ? curr.data[1][0] : (curr.part === 'C' ? curr.data[2].join(' ') : ''));
+      }
+
+      const repairedCombined = phoneticRepair(totalRaw, targetText);
+      const prefix = meta.committedText ? phoneticRepair(meta.committedText, targetText) : '';
+      if (runAlts.length) {
+        const mergedAlts = runAlts.map(alt => phoneticRepair([prefix, alt].filter(Boolean).join(' ').trim(), targetText));
+        meta.alternatives = Array.from(new Set([...(meta.alternatives || []), ...mergedAlts]));
+      }
+      meta.txt = repairedCombined;
+      if ($('ans')) $('ans').value = repairedCombined;
+      if ($('note')) $('note').textContent = '';
+    };
+
+    rec.onstart = () => {
+      recActive = true;
+      meta.sessionText = '';
+      if (wantMic) {
+        if ($('recind')) $('recind').classList.add('live');
+        if ($('note')) $('note').textContent = 'Recording active. Speak now...';
+      }
+    };
+
+    rec.onerror = e => {
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed' || e.error === 'audio-capture') {
+        wantMic = false;
+        if (e.error === 'not-allowed' || e.error === 'service-not-allowed') micBlocked = true;
+        if ($('recind')) $('recind').classList.remove('live');
+        if ($('note')) $('note').textContent = 'Microphone access blocked (' + e.error + '). Please allow microphone in your browser settings (or open via localhost/HTTPS) and click Speak Again.';
+      } else if (e.error !== 'no-speech' && e.error !== 'aborted') {
+        if ($('note')) $('note').textContent = 'Audio note (' + e.error + '). Speak clearly.';
+      }
+    };
+
+    rec.onend = () => {
+      recActive = false;
+      if (meta.sessionText) {
+        meta.committedText = [meta.committedText || '', meta.sessionText].filter(Boolean).join(' ').trim();
+        meta.sessionText = '';
+      }
+      if (wantMic && !micBlocked) {
+        setTimeout(() => {
+          if (wantMic && !micBlocked && !recActive) {
+            try { rec.start(); } catch (e) {}
+          }
+        }, 150);
+      } else {
+        if ($('recind')) $('recind').classList.remove('live');
+      }
+    };
+  } catch (err) {}
+}
+
+function stopMicImmediately() {
+  wantMic = false;
+  if ($('recind')) $('recind').classList.remove('live');
+  if (rec && recActive) {
+    try { rec.abort(); } catch (e) {}
+  }
+}
+
+function startMicCapture() {
+  if (!SR) {
+    if ($('note')) $('note').textContent = 'Speech recognition requires Chrome or Edge.';
+    return;
+  }
+  if (micBlocked) {
+    if ($('note')) $('note').textContent = 'Microphone access is blocked. Please allow microphone in your browser settings and click Speak Again.';
+    return;
+  }
+  initRec();
+  wantMic = true;
+  if (recActive) {
+    try { rec.stop(); } catch (e) {}
+    return;
+  }
+  try {
+    rec.start();
+  } catch (e) {
+    setTimeout(() => {
+      if (wantMic && !micBlocked && !recActive) {
+        try { rec.start(); } catch (e2) {}
+      }
+    }, 200);
+  }
+}
+
+function speakAgain() {
+  micBlocked = false;
+  stopMicImmediately();
+  if ($('ans')) $('ans').value = '';
+  if ($('note')) $('note').textContent = 'Previous recording cleared. Speak your answer again...';
+  meta = { t0: Date.now(), committedText: '', sessionText: '' };
+  setTimeout(() => {
+    startMicCapture();
+  }, 250);
+}
+
+async function chkM() {
+  micBlocked = false;
+  try {
+    if (!micStream || !micStream.active) {
+      micStream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+      });
+    }
+    micReady = true;
+    initRec();
+    $('chk').textContent = 'Microphone verified and accessible. Ready for assessment.';
+    $('chk').style.color = 'var(--ok)';
+  } catch (e) {
+    micBlocked = true;
+    $('chk').textContent = 'Microphone blocked or not found. Please click the padlock in your browser bar and allow microphone access.';
+    $('chk').style.color = 'var(--red)';
+  }
+}
+
+function chkA() {
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  playCueTone(currentSessionToken).then(() => {
+    speakText('Audio check complete. Your headset or speakers are functioning properly.', false, 1, 0.95, currentSessionToken).then(() => {
+      $('chk').textContent = 'Audio test played.';
+      $('chk').style.color = 'var(--p-blue)';
+    });
+  });
+}
+
+function goHome() {
+  currentSessionToken++;
+  clearInterval(tm);
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  stopMicImmediately();
+  intro();
+}
+
+function intro() {
+  try {
+    currentSessionToken++;
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    stopMicImmediately();
+    $('modeTag').innerHTML = '';
+    $('tinTop').textContent = 'SIMULATION ID: SIM-4SET';
+    $('app').innerHTML = `
+      <div class="panel">
+        <div class="part-hd">
+          <b>4 SKILLS ESSENTIAL TEST · PRACTICE PLATFORM</b>
+          <span>Interactive Assessment Simulator</span>
+        </div>
+
+        <div class="instr">
+          <strong>Assessment Simulator:</strong> Replicates official item timings, 880Hz audio cue tones, and authentic 20-80 scale scoring across Speaking, Listening, Reading, and Writing. Click the top-bar title at any point to return to this screen.
+        </div>
+
+        <div class="env-box">
+          <b>Acoustic & Microphone Environment Checklist:</b>
+          <ul>
+            <li>Sit in a completely quiet room without background chatter or loud fans.</li>
+            <li>Position your headset microphone approximately two fingers (2–3 cm) away from the corner of your mouth.</li>
+            <li>For all speaking tasks, audio plays first. Do not speak until the tone sounds.</li>
+          </ul>
+        </div>
+
+        <table style="margin-bottom:16px">
+          <tr><th>Part</th><th>Task</th><th>Items</th><th>Official Timer</th></tr>
+          <tr><td>Part A</td><td>Repeat Sentences</td><td>16</td><td>15s speaking</td></tr>
+          <tr><td>Part B</td><td>Sentence Builds</td><td>8</td><td>15s speaking</td></tr>
+          <tr><td>Part C</td><td>Conversations</td><td>12</td><td>10s response</td></tr>
+          <tr><td>Part D</td><td>Sentence Completion</td><td>18</td><td>25s timer</td></tr>
+          <tr><td>Part E</td><td>Dictation</td><td>14</td><td>25s timer</td></tr>
+          <tr><td>Part F</td><td>Passage Reconstruction</td><td>2</td><td>30s read / 90s rewrite</td></tr>
+        </table>
+
+        <p class="mut" style="font-weight:700;color:var(--ink)">Acoustic Hardware Verification</p>
+        <div class="btnrow" style="justify-content:flex-start;border:none;padding-top:0">
+          <button onclick="chkA()">Test Audio</button>
+          <button onclick="chkM()">Test Microphone</button>
+        </div>
+        <p id="chk" class="mut" style="min-height:16px"></p>
+
+        <div class="drill-card">
+          <b style="color:var(--p-blue);display:block;margin-bottom:6px">Section-Wise Practice Mode</b>
+          <p class="mut" style="margin-bottom:10px">Select a section to practice with the official item count per set. Fresh questions are drawn on every attempt.</p>
+          <select id="sectionSelect" style="margin-bottom:10px">
+            <option value="A">Part A: Repeat Sentences (16 Items)</option>
+            <option value="B">Part B: Sentence Builds (8 Items)</option>
+            <option value="C">Part C: Conversations (12 Items)</option>
+            <option value="D">Part D: Sentence Completion (18 Items)</option>
+            <option value="E">Part E: Dictation (14 Items)</option>
+            <option value="F">Part F: Passage Reconstruction (2 Items)</option>
+          </select>
+          <button class="pri" style="width:100%" onclick="launchSession('drill')">Start Section Practice</button>
+        </div>
+      </div>
+    `;
+  } catch (e) {
+    if ($('app')) $('app').innerHTML = `<div class="panel" style="color:red"><b>Startup Error:</b> ${e.message}</div>`;
+  }
+}
+
+async function launchSession(mode) {
+  try {
+    currentMode = mode;
+    if (mode === 'drill') {
+      selectedDrillPart = $('sectionSelect').value;
+      $('modeTag').innerHTML = `<span class="tag-mode tag-drill">Practice: Part ${selectedDrillPart}</span>`;
+    } else {
+      $('modeTag').innerHTML = `<span class="tag-mode tag-mock">Full Mock</span>`;
+    }
+
+    const needsMic = (mode !== 'drill') || ['A', 'B', 'C'].includes(selectedDrillPart);
+    if (needsMic && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (!micStream || !micStream.active) && !micBlocked) {
+      try {
+        micStream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true }
+        });
+        micReady = true;
+      } catch (permErr) {
+        micBlocked = true;
+        console.warn("Mic permission error:", permErr);
+      }
+    }
+
+    try { initRec(); } catch(err) { console.warn("Mic init skipped:", err); }
+
+    buildTestSequence(currentMode, selectedDrillPart);
+    n = 0; ans = []; mt = []; seen = {};
+    showItem();
+  } catch(e) {
+    console.error("Launch error:", e);
+    if ($("chk")) { $("chk").textContent = "Error starting test. Please ensure your browser supports audio playback."; $("chk").style.color = "var(--red)"; }
+  }
+}
+
+function ring(sec) {
+  return `<div class="center"><span class="timerbox" id="tmn">${String(sec).padStart(2, '0')}</span><div class="mut" style="margin-top:4px">seconds remaining</div></div>`;
+}
+
+function bar() {
+  const pct = Math.round((100 * n) / activeItems.length);
+  return `<div class="statusbar"><span>Item ${Math.min(n + 1, activeItems.length)} of ${activeItems.length}</span><span>${pct}% complete</span></div><div class="bar"><i style="width:${pct}%"></i></div>`;
+}
+
+function cd(tot, f, token) {
+  let t = tot;
+  const el = () => $('tmn');
+  tm = setInterval(() => {
+    if (token !== currentSessionToken) {
+      clearInterval(tm);
+      return;
+    }
+    t--;
+    if (el()) el().textContent = String(Math.max(t, 0)).padStart(2, '0');
+    if (t <= 0) {
+      clearInterval(tm);
+      f();
+    }
+  }, 1000);
+}
+
+function showItem() {
+  currentSessionToken++;
+  const activeToken = currentSessionToken;
+  clearInterval(tm);
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  stopMicImmediately();
+
+  if (n >= activeItems.length) return finish();
+
+  const curr = activeItems[n];
+  const p = curr.part;
+  const data = curr.data;
+  const t = T_CONFIG[p];
+
+  if (!seen[p]) {
+    seen[p] = 1;
+    $('app').innerHTML = bar() + `
+      <div class="panel">
+        <div class="part-hd"><b>Part ${p}: ${t[0]}</b><span>${t[1]}</span></div>
+        <div class="instr">${t[2]}</div>
+        <div class="btnrow"><button class="pri" onclick="showItem()">Continue</button></div>
+      </div>
+    `;
+    return;
+  }
+
+  let h = bar() + `<div class="panel"><div class="part-hd"><b>Part ${p}: ${t[0]}</b><span>${t[1]}</span></div>`;
+
+  if (p === 'D') {
+    h += `
+      <p class="qtext">${esc(data[0])}</p>
+      ${ring(25)}
+      <input id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type one word">
+      <div class="btnrow"><button class="pri" onclick="nx()">Next</button></div>
+    `;
+  } else if (p === 'F') {
+    h += `
+      <div id="fb">
+        <div class="no-copy" oncopy="return false" oncut="return false" oncontextmenu="return false">
+          <p class="qtext" style="line-height:1.6;background:#FAFBFD;padding:16px;border:1px solid var(--line);border-radius:4px">${esc(data[0])}</p>
+        </div>
+        <p class="mut">This passage will disappear after 30 seconds. Do not write or take notes.</p>
+        ${ring(30)}
+        <div class="btnrow"><button class="pri" onclick="fw()">I Have Finished Reading</button></div>
+      </div>
+    `;
+  } else {
+    h += `
+      <div class="rec" id="recind">
+        <span class="dot"></span>
+        <span id="st">Playing audio…</span>
+      </div>
+      ${ring(t[3] || 1)}
+    `;
+
+    if (p === 'E') {
+      h += `<textarea id="ans" autocomplete="off" spellcheck="false" placeholder="Type the sentence exactly as you heard it"></textarea>`;
+    } else {
+      h += `
+        <div style="margin:12px 0 6px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+            <label class="mut" style="font-size:.78rem;font-weight:700;text-transform:uppercase">Spoken Response (Voice Captured):</label>
+            <button class="warn-sm" onclick="speakAgain()" title="Clear and record again">↺ Speak Again</button>
+          </div>
+          <input id="ans" autocomplete="off" placeholder="Your spoken words will appear here automatically..." readonly style="background:#F7F9FA;cursor:default;color:#002E3B;font-weight:600">
+        </div>
+        <p id="note" class="mut" style="min-height:16px"></p>
+      `;
+    }
+
+    h += `<div class="btnrow"><button class="pri" onclick="nx()">Next</button></div>`;
+  }
+
+  $('app').innerHTML = h + '</div>';
+
+  if (p === 'D') {
+    cd(25, nx, activeToken);
+    $('ans').focus();
+  } else if (p === 'F') {
+    cd(30, fw, activeToken);
+  } else {
+    (async () => {
+      await playTaskAudio(p, data, n, activeToken);
+      if (activeToken !== currentSessionToken) return;
+
+      if (p === 'A' || p === 'B' || p === 'C') {
+        await playCueTone(activeToken);
+      }
+      if (activeToken !== currentSessionToken) return;
+
+      await wait(400);
+      if (activeToken !== currentSessionToken) return;
+
+      $('st').textContent = (p === 'E') ? 'Type now' : 'Respond now (Microphone Active)';
+      meta.t0 = Date.now();
+
+      cd(t[3], nx, activeToken);
+
+      if (p === 'E') {
+        $('ans').focus();
+      } else {
+        if (SR) {
+          startMicCapture();
+        }
+      }
+    })();
+  }
+}
+
+function fw() {
+  currentSessionToken++;
+  clearInterval(tm);
+  stopMicImmediately();
+  $('fb').innerHTML = `
+    <p class="mut">Rewrite the passage in your own words below.</p>
+    ${ring(90)}
+    <textarea id="ans" spellcheck="false" placeholder="Type your answer here"></textarea>
+    <div class="btnrow"><button class="pri" onclick="nx()">Next</button></div>
+  `;
+  cd(90, nx, currentSessionToken);
+  $('ans').focus();
+}
+
+function nx() {
+  currentSessionToken++;
+  clearInterval(tm);
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  stopMicImmediately();
+
+  ans.push($('ans') ? $('ans').value : '');
+  mt.push(meta);
+  meta = {};
+  n++;
+  showItem();
+}
+
+function mech(v) {
+  const s = v.trim().split(/(?<=[.!?])\s+/).filter(Boolean);
+  if (!s.length) return 0;
+  return s.filter(x => /^[A-Z]/.test(x) && /[.!?]$/.test(x)).length / s.length;
+}
+
+function matchWord(refW, userW) {
+  return isCloseSounding(userW, refW);
+}
+
+function wordLcs(targetWords, userWords) {
+  const m = targetWords.length, n = userWords.length;
+  const dp = Array(m + 1).fill(0).map(() => Array(n + 1).fill(0));
+  for (let i = 1; i <= m; i++) {
+    for (let j = 1; j <= n; j++) {
+      if (matchWord(targetWords[i - 1], userWords[j - 1])) {
+        dp[i][j] = dp[i - 1][j - 1] + 1;
+      } else {
+        dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+      }
+    }
+  }
+  return dp[m][n];
+}
+
+function flexibleRat(targetWords, userWords) {
+  const common = wordLcs(targetWords, userWords);
+  return common / Math.max(targetWords.length, userWords.length, 1);
+}
+
+function flexibleBag(targetWords, userWords) {
+  const c = [...userWords];
+  let matches = 0;
+  targetWords.forEach(tw => {
+    const idx = c.findIndex(uw => matchWord(tw, uw));
+    if (idx > -1) {
+      c.splice(idx, 1);
+      matches++;
+    }
+  });
+  return matches / (targetWords.length || 1);
+}
+
+function scoreItem(curr, v, m) {
+  const p = curr.part;
+  const x = curr.data;
+  m = m || {};
+
+  const cleanAns = (v || '').trim();
+  if (!cleanAns) {
+    if (p === 'A' || p === 'B') return { sm: 0, vo: 0 };
+    if (p === 'C') return { c: 0 };
+    if (p === 'D') return { d: 0 };
+    if (p === 'E') return { lis: 0, sp: 0, cap: 0, pu: 0 };
+    if (p === 'F') return { cov: 0, con: 0, mech: 0, va: 0 };
+  }
+
+  const candidateTranscripts = [cleanAns];
+  if (m.alternatives && Array.isArray(m.alternatives)) {
+    m.alternatives.forEach(alt => {
+      if (!candidateTranscripts.includes(alt)) candidateTranscripts.push(alt);
+    });
+  }
+
+  if (p === 'A' || p === 'B') {
+    const targetNorms = (p === 'A') ? [norm(x)] : x[1].map(norm);
+    let bestSm = 0, bestVo = 0;
+
+    candidateTranscripts.forEach(trans => {
+      const userNorm = norm(trans);
+      targetNorms.forEach(tNorm => {
+        const sm = flexibleRat(tNorm, userNorm);
+        const vo = flexibleBag(tNorm, userNorm);
+        if (sm > bestSm) bestSm = sm;
+        if (vo > bestVo) bestVo = vo;
+      });
+    });
+
+    return {
+      sm: bestSm,
+      vo: bestVo
+    };
+  }
+
+  if (p === 'C') {
+    const isCorrect = candidateTranscripts.some(trans => {
+      const transLo = trans.toLowerCase();
+      const transNorm = norm(trans);
+      return x[2].some(k => transNorm.includes(k) || (k.length > 2 && transLo.includes(k)));
+    });
+    return { c: isCorrect ? 1.0 : 0.0 };
+  }
+
+  if (p === 'D') {
+    const cleaned = fix(cleanAns).toLowerCase();
+    const isCorrect = x[1].some(acc => acc.toLowerCase() === cleaned);
+    return { d: isCorrect ? 1.0 : 0.0 };
+  }
+
+  if (p === 'E') {
+    const a = tok(x), b = tok(cleanAns);
+    const pa = a.filter(t => /^[^A-Za-z0-9']/.test(t));
+    const pb = b.filter(t => /^[^A-Za-z0-9']/.test(t));
+    return {
+      lis: flexibleBag(norm(x), norm(cleanAns)),
+      sp: rat(norm(x), norm(cleanAns)),
+      cap: bag(a.filter(t => /^[A-Z]/.test(t)), b),
+      pu: pa.length ? (lcs(pa, pb) / Math.max(pa.length, pb.length, 1)) : 1.0
+    };
+  }
+
+  const lo = cleanAns.toLowerCase(), w = norm(cleanAns);
+  const targetWords = norm(x[0]);
+  const cov = x[1].filter(g => g.some(k => lo.includes(k))).length / x[1].length;
+  const ln = cl(w.length / Math.max(targetWords.length * 0.55, 1));
+  const ss = cleanAns.split(/(?<=[.!?])\s+/).filter(Boolean);
+  const lk = ss.filter(z => /\b(because|but|and|so|although|while|which|who|when|after|before|then|however|therefore)\b/i.test(z)).length / (ss.length || 1);
+
+  return {
+    cov: cov,
+    con: cl(cov * 0.7 + ln * 0.3),
+    mech: mech(cleanAns),
+    va: 0.5 * cl(new Set(w).size / (w.length || 1) / 0.75) + 0.5 * cl(lk / 0.45)
+  };
+}
+
+const K_SKILLS = {
+  Speaking: [
+    ['Sentence mastery', 'A, B', 'AB', 'sm', 0.65],
+    ['Vocabulary selection', 'A, B', 'AB', 'vo', 0.35]
+  ],
+  Listening: [
+    ['Conversation comprehension', 'C', 'C', 'c', 0.50],
+    ['Spoken sentence retention', 'E', 'E', 'lis', 0.50]
+  ],
+  Reading: [
+    ['Vocabulary in context', 'D', 'D', 'd', 0.60],
+    ['Passage comprehension', 'F', 'F', 'cov', 0.40]
+  ],
+  Writing: [
+    ['Dictation accuracy & spelling', 'E', 'E', 'sp', 0.30],
+    ['Punctuation & capitalization', 'E', 'E', 'pu', 0.15],
+    ['Reconstruction content & sequence', 'F', 'F', 'con', 0.30],
+    ['Grammar & mechanics', 'F', 'F', 'mech', 0.15],
+    ['Vocabulary variety', 'F', 'F', 'va', 0.10]
+  ]
+};
+
+const band = o => o < 32 ? 'A1' : o < 43 ? 'A2' : o < 56 ? 'B1' : o < 68 ? 'B2' : o < 78 ? 'C1' : 'C2';
+const toGSE = s => Math.round(10 + ((s - 20) / 60) * 80);
+
+function calculateVersantScore(pct) {
+  if (pct <= 0.02) return 20;
+  if (pct >= 0.98) return 80;
+  return Math.round(20 + 60 * pct);
+}
+
+function lcs(a,b){const d=Array(a.length+1).fill(0).map(()=>Array(b.length+1).fill(0));for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=a[i-1]===b[j-1]?d[i-1][j-1]+1:Math.max(d[i-1][j],d[i][j-1]);return d[a.length][b.length]}
+const rat=(a,b)=>lcs(a,b)/Math.max(a.length,b.length,1);
+const cl=x=>Math.max(0,Math.min(1,x));
+const bag=(t,r)=>{const c=[...r];let k=0;t.forEach(w=>{const i=c.indexOf(w);if(i>-1){c.splice(i,1);k++}});return k/(t.length||1)};
+function gauge(label,val){const sco = val == null ? 20 : calculateVersantScore(val); return `<tr><td>${label}</td><td><strong>${sco}</strong> / 80 (${Math.round((val||0)*100)}%)</td></tr>`}
+
+function finish() {
+  currentSessionToken++;
+  clearInterval(tm);
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  stopMicImmediately();
+
+  try {
+    const it = { A: [], B: [], C: [], D: [], E: [], F: [] };
+    let rv = '';
+
+    activeItems.forEach((curr, k) => {
+      const v = ans[k] || '';
+      const o = scoreItem(curr, v, mt[k]);
+      it[curr.part].push(o);
+
+      let targetDisplay = '';
+      if (curr.part === 'A' || curr.part === 'E') {
+        targetDisplay = typeof curr.data === 'string' ? curr.data : '';
+      } else if (curr.part === 'B') {
+        targetDisplay = (curr.data && curr.data[1] && curr.data[1][0]) ? curr.data[1][0] : '';
+      } else if (curr.part === 'C') {
+        targetDisplay = (curr.data && curr.data[1]) ? (curr.data[1] + ' → ' + (curr.data[2] || []).join('/')) : '';
+      } else if (curr.part === 'D') {
+        targetDisplay = (curr.data && curr.data[0]) ? (curr.data[0] + ' → ' + (curr.data[1] || []).join('/')) : '';
+      } else if (curr.part === 'F') {
+        targetDisplay = (curr.data && curr.data[0]) ? curr.data[0] : '';
+      }
+
+      const scorePct = Object.values(o).map(z => Math.round((z || 0) * 100) + '%').join(' / ');
+      rv += `<tr><td>${curr.part}${k + 1}</td><td>${esc(v || '(blank)')}</td><td>${esc(targetDisplay)}</td><td>${scorePct}</td></tr>`;
+    });
+
+    const av = (ps, key) => {
+      const z = ps.flatMap(p => (it[p] || []).map(o => o[key])).filter(z => z != null);
+      return z.length ? z.reduce((a, b) => a + b, 0) / z.length : null;
+    };
+
+    let cards = '', skillPct = {}, subscores = {}, totalScore = 0;
+    for (const s in K_SKILLS) {
+      const rows = K_SKILLS[s].map(r => ({ l: r[0], f: r[1], w: r[4], v: av(r[2].split(''), r[3]) }));
+      const ok = rows.filter(r => r.v != null);
+      const rawPct = ok.length ? ok.reduce((a, r) => a + (r.v || 0) * r.w, 0) / ok.reduce((a, r) => a + r.w, 0) : 0;
+      
+      const sco = calculateVersantScore(rawPct);
+      skillPct[s] = rawPct;
+      subscores[s] = sco;
+      totalScore += sco;
+
+      cards += `
+        <div class="panel">
+          <div class="part-hd"><b>${s}</b><span class="badge">${sco} / 80 &nbsp;·&nbsp; GSE: ${toGSE(sco)}/90 &nbsp;·&nbsp; ${band(sco)}</span></div>
+          <table><tr><th>Sub-skill</th><th>Score</th></tr>${rows.map(r => gauge(r.l, r.v)).join('')}</table>
+        </div>
+      `;
+    }
+
+    const partDirectScores = {};
+    for (const p of 'ABCDEF') {
+      if (!it[p] || !it[p].length) continue;
+      let pPct = 0;
+      if (p === 'A' || p === 'B') {
+        const sm = av([p], 'sm') || 0, vo = av([p], 'vo') || 0;
+        pPct = (sm * 0.65) + (vo * 0.35);
+      } else if (p === 'C') {
+        pPct = av(['C'], 'c') || 0;
+      } else if (p === 'D') {
+        pPct = av(['D'], 'd') || 0;
+      } else if (p === 'E') {
+        const sp = av(['E'], 'sp') || 0, lis = av(['E'], 'lis') || 0, pu = av(['E'], 'pu') || 0;
+        pPct = (sp * 0.45) + (lis * 0.40) + (pu * 0.15);
+      } else if (p === 'F') {
+        const cov = av(['F'], 'cov') || 0, con = av(['F'], 'con') || 0, mech = av(['F'], 'mech') || 0;
+        pPct = (cov * 0.40) + (con * 0.40) + (mech * 0.20);
+      }
+      partDirectScores[p] = calculateVersantScore(pPct);
+    }
+
+    let partSummaryRows = Object.keys(partDirectScores).map(p => {
+      return `<tr><td>Part ${p} — ${T_CONFIG[p][0]}</td><td>${it[p].length} Items</td><td><strong>${partDirectScores[p]}</strong> / 80</td></tr>`;
+    }).join('');
+
+    const O = isNaN(totalScore) ? 20 : Math.round(totalScore / 4);
+
+    let lsrw = '';
+    for (const s2 in K_SKILLS) {
+      const sco = subscores[s2] || 20;
+      lsrw += `
+        <div class="skill-card">
+          <div class="sk-name">${s2}</div>
+          <div class="sk-num">${sco}<span style="font-size:.9rem;color:var(--mut)"> / 80</span></div>
+          <div class="sk-bar"><i style="width:${Math.round(100 * (sco - 20) / 60)}%"></i></div>
+          <div class="mut" style="margin-top:4px">GSE: ${toGSE(sco)} · ${band(sco)}</div>
+        </div>
+      `;
+    }
+
+    $('app').innerHTML = `
+      <div class="score-hd">
+        <div class="lbl">Assessment Overall Score</div>
+        <div class="num">${O}</div>
+        <div class="lbl">out of 80 &nbsp;·&nbsp; ${band(O)}</div>
+        <div class="score-sub">Global Scale of English (GSE): ${toGSE(O)} / 90</div>
+      </div>
+      <div class="lsrw">${lsrw}</div>
+
+      <div class="panel">
+        <div class="part-hd"><b>Section-by-Section Scores (Direct 20–80 Scale)</b><span>Performance by Part</span></div>
+        <table>
+          <tr><th>Section</th><th>Length</th><th>Direct Score</th></tr>
+          ${partSummaryRows}
+        </table>
+      </div>
+
+      <div class="panel"><details open><summary>Core Skill Diagnostics</summary><div style="margin-top:12px">${cards}</div></details></div>
+      <div class="panel"><details><summary>Review Item Audit (${activeItems.length} total)</summary><div style="overflow-x:auto;margin-top:10px"><table><tr><th>Item</th><th>Your Answer</th><th>Target</th><th>Item Accuracy</th></tr>${rv}</table></div></details></div>
+      <div class="btnrow" style="margin:16px">
+        <button onclick="window.print()">Print Score Report (PDF)</button>
+        <button class="pri" onclick="intro()">Return to Home</button>
+      </div>
+    `;
+  } catch(err) {
+    console.error("Scorecard error:", err);
+    if ($('app')) {$('app').innerHTML = `<div class="panel"><div class="part-hd"><b>Test Completed</b><span>Results Summary</span></div><p>Your test has concluded successfully, but the scorecard could not render.</p><div class="btnrow"><button class="pri" onclick="intro()">Return to Home</button></div></div>`;
+    }
+  }
+}
+
+window.addEventListener('error', function(e) {
+  const app = document.getElementById('app');
+  if (app && app.innerHTML === '') {
+    app.innerHTML = `<div class="panel"><b style="color:var(--red)">Initialization Error:</b> ${e.message}<br><button class="pri" style="margin-top:10px" onclick="intro()">Retry</button></div>`;
+  }
+});
+
+try {
+  intro();
+} catch (e) {
+  if (document.getElementById('app')) {
+    document.getElementById('app').innerHTML = `<div class="panel" style="color:var(--red)"><b>Critical Error loading test:</b> ${e.message}</div>`;
+  }
+}
+</script>
+</body>
+</html>
